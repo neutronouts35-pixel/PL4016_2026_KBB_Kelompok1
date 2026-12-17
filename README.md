@@ -1,1 +1,36 @@
 # PL4016_2026_KBB_Kelompok1
+
+Peningkatan Akses Pejalan Kaki di Koridor Perkotaan Kabupaten Bandung Barat (Padalarang, Ngamprah, Batujajar).
+Mata kuliah PL4016 Analitika dan Informatika Perkotaan, Program Studi Perencanaan Wilayah dan Kota, SAPPK ITB. Hasil sementara untuk UAS, 18 Desember 2026.
+
+Situs: https://neutronouts35-pixel.github.io/PL4016_2026_KBB_Kelompok1/
+
+## Struktur
+| Folder | Isi |
+|---|---|
+| 01_Data | data hasil olahan (grid gabungan, Mapillary, GVI, missing link) dan KAMUS_DATA.md |
+| 02_Process | notebook Colab, kode GVI, skrip tabel grid, template parameter MCDA |
+| 03_Output | grafik dan lembar cek manual foto |
+| 04_Report | laporan teknis |
+| 05_Presentation | berkas presentasi |
+
+## Cara mengulang analisis
+1. Ekstrak batas wilayah studi (`01_Data/deliniasi_wilayah_studi.geojson`).
+2. Buat token Mapillary (scope read), simpan di Colab Secrets dengan nama `MAPILLARY_TOKEN`. Jangan memasukkan token ke repositori.
+3. Jalankan `02_Process/01_Cek_Mapillary_KBB.ipynb` (cakupan foto per sel dan per ruas jalan).
+4. Tempel sel dari `02_GVI_putaran1_sel_A_B_C.txt` lalu `03_GVI_putaran2_sel_A2_sampai_G.txt` pada notebook yang sama, berurutan, tanpa restart runtime.
+5. Jalankan `02_Process/04_build_grid_gabungan.py` untuk menyusun `grid_gabungan` (butuh layer grid dan isochrone dari `Walkability.lpkx`).
+
+## Yang perlu dilengkapi tim
+- [ ] `02_Process/MCDA_parameter_TEMPLATE.md`: definisi indeks, bobot beserta dasarnya, batas kelas, parameter isochrone (ganti nama menjadi `MCDA_parameter.md`).
+- [ ] Hasil verifikasi manual foto: `03_Output/cek_manual/cek_manual_lokal_242foto.csv` (isi tiga kolom kosong).
+- [ ] Laporan ke `04_Report`, presentasi ke `05_Presentation`.
+
+## Penggunaan AI
+Claude (Anthropic) dipakai untuk menulis kode pengambilan dan analisis data, menghitung kandidat missing link, menyusun tabel grid, dan membuat halaman situs. Verifikasi dan keputusan analitis oleh tim. Rincian di bagian "Pernyataan penggunaan AI" pada situs.
+
+## Anggota
+Faris Jundi Rabbani (15423093), Khaira Safina (15423102), Khansa Erlinda Yahya (15423103), Faqih Ahmad Zulfikar (15423105), Alissa Zikria (15423108).
+
+## Atribusi dan lisensi data
+OpenStreetMap contributors (ODbL), Mapillary (CC-BY-SA; foto tidak disertakan), batas administrasi BIG/TASWIL SRGI 2013.

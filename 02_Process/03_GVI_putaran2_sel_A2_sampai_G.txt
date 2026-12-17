@@ -1,0 +1,142 @@
+# PANDUAN (semua baris berawalan # aman ditempel). Tempel TIAP BLOK di sel + Code TERPISAH, di sesi Colab yang sama.
+# Urutan: A2 -> B (tempel ulang isi sel B lama atau jalankan lagi sel B yang sudah ada) -> C (jalankan lagi) -> D -> E.
+# Jangan restart runtime. Jangan ganti ke GPU.
+
+
+
+########## BLOK A2: tempel di sel baru ##########
+# ===== GVI LANGKAH A2: sampel KHUSUS JALAN LOKAL =====
+# Jalankan SETELAH sel C selesai, di sesi Colab yang sama. Setelah ini jalankan lagi sel B dan sel C (tanpa diubah).
+import os
+if "gvi_arteri" not in globals():             # hanya simpan sekali, supaya aman kalau sel ini terjalankan dua kali
+    gvi_arteri = gvi.copy()                   # hasil putaran pertama (didominasi jalan arteri)
+    gvi_arteri.to_csv("gvi_sampel_putaran1_arteri.csv", index=False)
+
+N_LOKAL = 500
+LOKAL = ["residential", "living_street", "service", "unclassified", "footway", "path", "track", "pedestrian", "steps"]
+pool = near[near.hw.isin(LOKAL)]
+pool = pool[~pool.id.isin(gvi_arteri.id)]     # jangan pakai foto yang sudah dianalisis
+print("Foto jalan lokal yang tersedia (non-panorama, baru, sudah ditipiskan):", len(pool))
+print(pool.hw.value_counts().to_string())
+sampel = pool.sample(min(N_LOKAL, len(pool)), random_state=3).copy()
+s4 = sampel.to_crs(4326)
+sampel["lon"] = s4.geometry.x.values
+sampel["lat"] = s4.geometry.y.values
+print("\nSampel jalan lokal:", len(sampel), "foto. Sekarang jalankan sel B, lalu sel C.")
+
+
+########## BLOK D: tempel di sel baru ##########
+# ===== GVI LANGKAH D: gabung arteri + lokal, bobot menurut panjang jaringan =====
+# Jalankan setelah sel B dan C putaran kedua selesai (variabel gvi sekarang berisi jalan lokal).
+if "gvi_lokal" not in globals():   # jangan timpa gvi_lokal yang sudah disaring blok F
+    gvi_lokal = gvi.copy()
+ARTERI = ["trunk", "trunk_link", "primary", "primary_link", "secondary", "secondary_link", "tertiary", "tertiary_link"]
+LOKAL = ["residential", "living_street", "service", "unclassified", "footway", "path", "track", "pedestrian", "steps"]
+# Gabung SEMUA foto yang lolos saringan tol: putaran 1 (termasuk foto lokal di dalamnya) dan putaran 2.
+semua = pd.concat([gvi_arteri, gvi_lokal], ignore_index=True).drop_duplicates("id")
+semua = semua[semua.hw.isin(ARTERI + LOKAL)].copy()
+semua["kelompok"] = np.where(semua.hw.isin(ARTERI), "arteri", "lokal")
+
+net = cov_rec[~cov_rec.hw.isin(["motorway", "motorway_link"])].copy()
+net["kelompok"] = np.where(net.hw.isin(ARTERI), "arteri", "lokal")
+km = net.groupby("kelompok").geometry.apply(lambda g: g.length.sum() / 1000)
+w = km / km.sum()
+print("Panjang jaringan non-tol per kelompok (km, hitungan kasar, ruas dua arah terhitung ganda):")
+print(km.round(0).to_string(), "\nBobot:", w.round(2).to_dict())
+
+ring = semua.groupby("kelompok")[["gvi", "gvi_plus_terrain", "trotoar"]].agg(["count", "mean"]).round(3)
+print("\nPer kelompok:\n", ring.to_string())
+for kol in ["gvi", "gvi_plus_terrain"]:
+    m = semua.groupby("kelompok")[kol].mean()
+    print(f"{kol} terbobot panjang jaringan: {(m * w).sum():.3f}   (rata-rata biasa semua foto: {semua[kol].mean():.3f})")
+print("\nGVI per kelas jalan (n >= 10):")
+t = semua.groupby("hw").gvi.agg(["count", "mean"]).round(3)
+print(t[t["count"] >= 10].sort_values("mean").to_string())
+
+semua.to_csv("gvi_gabungan.csv", index=False)
+gpd.GeoDataFrame(semua, geometry=gpd.points_from_xy(semua.lon, semua.lat), crs=4326).to_file("gvi_gabungan.geojson", driver="GeoJSON")
+try:
+    from google.colab import files
+    with zipfile.ZipFile("hasil_gvi_gabungan.zip", "w") as z:
+        for f in ["gvi_gabungan.csv", "gvi_gabungan.geojson", "gvi_sampel_putaran1_arteri.csv", "gvi_sampel.csv", "fig_gvi_cek_visual.png"]:
+            if os.path.exists(f):
+                z.write(f)
+    files.download("hasil_gvi_gabungan.zip")
+except Exception:
+    pass
+
+
+########## BLOK E: tempel di sel baru ##########
+# ===== GVI LANGKAH E (opsional): lembar cek manual 30 foto jalan lokal =====
+# Tujuan: menghitung dengan mata berapa foto yang BENAR-BENAR punya trotoar, lalu bandingkan dengan deteksi model.
+import types
+cek = gvi_lokal.sample(min(30, len(gvi_lokal)), random_state=5).reset_index(drop=True)
+rr = sampel.set_index("id")
+fig, axs = plt.subplots(5, 6, figsize=(20, 14))
+for k, ax in enumerate(axs.ravel()):
+    ax.axis("off")
+    if k >= len(cek):
+        continue
+    r = rr.loc[cek.id[k]]
+    row = types.SimpleNamespace(id=cek.id[k], thumb=r.thumb)
+    im = ambil_gambar(row)
+    if im is not None:
+        ax.imshow(im)
+    ax.set_title(f"#{k+1}  {cek.hw[k]}  model:{cek.trotoar[k]:.0%}", fontsize=10)
+plt.tight_layout(); plt.savefig("fig_cek_manual_30foto.png", dpi=90); plt.show()
+print("Catat nomor foto yang punya trotoar sungguhan (bukan bahu jalan atau teras toko). Kirim daftar nomornya ke saya.")
+cek[["id", "hw", "trotoar"]].assign(nomor=range(1, len(cek) + 1)).to_csv("cek_manual_30foto.csv", index=False)
+
+
+########## BLOK F: tempel di sel baru, jalankan, lalu jalankan ulang blok D ##########
+# ===== GVI LANGKAH F: buang foto yang sebenarnya di jalan tol =====
+# Masalah: foto tol bisa "menempel" ke jalan lokal di dekatnya (pencocokan jalan terdekat). Di sini foto dalam radius JARAK_TOL dari ruas tol dibuang.
+# Jalankan SETELAH blok D. Setelah itu jalankan lagi blok D (tanpa diubah) supaya angka gabungan dihitung ulang.
+JARAK_TOL = 40   # meter
+tol_geom = cov_rec[cov_rec.hw.isin(["motorway", "motorway_link"])].geometry
+tol_geom = tol_geom.union_all() if hasattr(tol_geom, "union_all") else tol_geom.unary_union
+
+def buang_tol(df):
+    p = gpd.GeoSeries.from_xy(df.lon, df.lat, crs=4326).to_crs(CRS_M)
+    dekat = (p.distance(tol_geom) < JARAK_TOL).values
+    return df[~dekat].copy(), int(dekat.sum())
+
+gvi_arteri, n1 = buang_tol(gvi_arteri)
+gvi_lokal, n2 = buang_tol(gvi_lokal)
+print(f"Dibuang karena <{JARAK_TOL} m dari tol: arteri {n1}, lokal {n2}")
+print(f"Sisa: arteri {len(gvi_arteri)}, lokal {len(gvi_lokal)}. Sekarang jalankan ulang blok D.")
+
+
+########## BLOK G: lembar cek untuk teman (jalankan setelah D) ##########
+# ===== GVI LANGKAH G: lembar cek untuk teman (semua foto jalan lokal) =====
+# Menghasilkan halaman PNG berisi 30 foto bernomor dan satu CSV untuk diisi. Jalankan setelah blok D.
+import types
+cek = semua[semua.kelompok == "lokal"].sort_values(["hw", "id"]).reset_index(drop=True)
+cek["nomor"] = range(1, len(cek) + 1)
+cek["link_mapillary"] = "https://www.mapillary.com/app/?pKey=" + cek.id.astype(str)
+for kol in ["trotoar_nyata_ya_tidak", "layak_dipakai_ya_tidak", "foto_tol_ya_tidak"]:
+    cek[kol] = ""
+cek[["nomor", "id", "hw", "year", "gvi", "trotoar", "link_mapillary",
+     "trotoar_nyata_ya_tidak", "layak_dipakai_ya_tidak", "foto_tol_ya_tidak"]].to_csv("cek_manual_lokal.csv", index=False)
+hal = []
+for h, i in enumerate(range(0, len(cek), 30), start=1):
+    part = cek.iloc[i:i + 30]
+    fig, axs = plt.subplots(5, 6, figsize=(20, 14))
+    for ax in axs.ravel():
+        ax.axis("off")
+    for ax, (_, r) in zip(axs.ravel(), part.iterrows()):
+        im = ambil_gambar(types.SimpleNamespace(id=r.id, thumb=None))
+        if im is not None:
+            ax.imshow(im)
+        ax.set_title(f"#{r.nomor}  {r.hw}  model:{r.trotoar:.0%}", fontsize=10)
+    plt.tight_layout(); fn = f"cek_lokal_hal{h}.png"; plt.savefig(fn, dpi=80); plt.close(fig); hal.append(fn)
+    print("selesai", fn, flush=True)
+try:
+    from google.colab import files
+    with zipfile.ZipFile("cek_manual_lokal.zip", "w") as z:
+        for f in hal + ["cek_manual_lokal.csv"]:
+            z.write(f)
+    files.download("cek_manual_lokal.zip")
+except Exception:
+    pass
+print(len(cek), "foto jalan lokal siap dicek.")
