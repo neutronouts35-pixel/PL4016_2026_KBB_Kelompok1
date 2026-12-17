@@ -1,0 +1,131 @@
+# PANDUAN (semua baris ini komentar, aman jika ikut tertempel):
+# Tempel tiga blok di bawah sebagai TIGA SEL BARU di akhir notebook 01 yang sama.
+# Satu blok per sel. Mulai menempel dari baris yang diawali "# ===== GVI LANGKAH".
+# Jangan restart runtime dan jangan ganti ke GPU, karena variabel imgs dan cov_rec akan hilang.
+# Syarat: sel "6. Cakupan per ruas jalan" sudah selesai dijalankan.
+
+######################################################################
+# SEL 1 (A)
+######################################################################
+# ===== GVI LANGKAH A: pilih sampel foto (jalan non-tol, baru, bukan panorama) =====
+# Jalankan di notebook yang SAMA, setelah sel "6. Cakupan per ruas jalan" selesai.
+N_SAMPEL = 500           # jumlah foto yang dianalisis
+JARAK_M = 60             # paling banyak satu foto per kotak 60 m
+MAX_JARAK_KE_JALAN = 25  # foto dianggap milik jalan terdekat bila jaraknya <= ini (meter)
+
+cand = imgs[(imgs.year >= RECENT_FROM) & (~imgs.is_pano) & imgs.thumb.notna()].to_crs(CRS_M)
+roads_all = cov_rec[["hw", "geometry"]]
+near = gpd.sjoin_nearest(cand, roads_all, how="inner", max_distance=MAX_JARAK_KE_JALAN, distance_col="jarak")
+near = near[~near.index.duplicated(keep="first")]
+n_tol = int(near.hw.isin(["motorway", "motorway_link"]).sum())
+print("Foto baru non-panorama dekat jalan OSM:", len(near))
+print("Dibuang karena jalan tol:", n_tol, f"({n_tol / max(len(near), 1):.0%})")
+near = near[~near.hw.isin(["motorway", "motorway_link"])].copy()
+near["kx"] = (near.geometry.x // JARAK_M).astype(int)
+near["ky"] = (near.geometry.y // JARAK_M).astype(int)
+near = near.sample(frac=1, random_state=1).drop_duplicates(["kx", "ky"])
+print("Setelah penipisan (satu foto per kotak):", len(near))
+sampel = near.sample(min(N_SAMPEL, len(near)), random_state=2).copy()
+s4 = sampel.to_crs(4326)
+sampel["lon"] = s4.geometry.x.values
+sampel["lat"] = s4.geometry.y.values
+print("\nSampel:", len(sampel), "foto. Per kelas jalan:")
+print(sampel.hw.value_counts().to_string())
+
+
+######################################################################
+# SEL 2 (B)
+######################################################################
+# ===== GVI LANGKAH B: segmentasi semantik (SegFormer, model Cityscapes) =====
+# Butuh internet ke Hugging Face (Colab boleh). Tanpa GPU sekitar 5 sampai 20 menit untuk 500 foto.
+import io, sys, subprocess
+try:
+    import transformers
+except ImportError:
+    subprocess.run([sys.executable, "-m", "pip", "-q", "install", "transformers"])
+import torch
+from PIL import Image
+from transformers import SegformerImageProcessor, SegformerForSemanticSegmentation
+
+MODEL_ID = "nvidia/segformer-b0-finetuned-cityscapes-1024-1024"
+UKURAN = 512        # sisi gambar masuk ke model (px). 1024 lebih teliti tapi sekitar 4x lebih lambat
+CROP_BAWAH = 0.20   # buang 20% bagian bawah foto (kap mobil dan cap waktu)
+BATCH = 8
+
+dev = "cuda" if torch.cuda.is_available() else "cpu"
+proc = SegformerImageProcessor.from_pretrained(MODEL_ID, size={"height": UKURAN, "width": UKURAN})
+model = SegformerForSemanticSegmentation.from_pretrained(MODEL_ID).to(dev).eval()
+lab = {v: int(k) for k, v in model.config.id2label.items()}
+print("Perangkat:", dev, "| id kelas:", {k: lab[k] for k in ["vegetation", "terrain", "sidewalk", "road", "sky"]})
+
+def ambil_gambar(row):
+    for url in [row.thumb, None]:
+        try:
+            if url is None:   # tautan lama kedaluwarsa: minta ulang lewat API
+                j = requests.get(f"https://graph.mapillary.com/{row.id}",
+                                 params=dict(access_token=TOKEN, fields="thumb_1024_url"), timeout=30).json()
+                url = j["thumb_1024_url"]
+            im = Image.open(io.BytesIO(requests.get(url, timeout=30).content)).convert("RGB")
+            w, h = im.size
+            return im.crop((0, 0, w, int(h * (1 - CROP_BAWAH))))
+        except Exception:
+            continue
+    return None
+
+hasil, contoh = [], []
+rows = list(sampel.reset_index().itertuples())
+t0 = time.time()
+for i in range(0, len(rows), BATCH):
+    grp = rows[i:i + BATCH]
+    ok = [(r, ambil_gambar(r)) for r in grp]
+    ok = [(r, im) for r, im in ok if im is not None]
+    if not ok:
+        continue
+    inp = proc(images=[im for _, im in ok], return_tensors="pt").to(dev)
+    with torch.no_grad():
+        pred = model(**inp).logits.argmax(1).cpu().numpy()
+    for (r, im), p in zip(ok, pred):
+        frac = lambda nama: float((p == lab[nama]).mean())
+        hasil.append(dict(id=r.id, hw=r.hw, year=int(r.year), lon=r.lon, lat=r.lat,
+                          gvi=frac("vegetation"), gvi_plus_terrain=frac("vegetation") + frac("terrain"),
+                          trotoar=frac("sidewalk"), jalan=frac("road"), langit=frac("sky")))
+        if len(contoh) < 6:
+            contoh.append((im, p))
+    print(f"{min(i + BATCH, len(rows))}/{len(rows)} foto | {int(time.time() - t0)} dtk", flush=True)
+print("Selesai.")
+
+
+######################################################################
+# SEL 3 (C)
+######################################################################
+# ===== GVI LANGKAH C: ringkasan, cek visual, simpan =====
+gvi = pd.DataFrame(hasil)
+print(f"Foto berhasil dianalisis: {len(gvi)} dari {len(sampel)}")
+print("\nRingkasan (proporsi piksel, 0 sampai 1):")
+print(gvi[["gvi", "gvi_plus_terrain", "trotoar", "jalan"]].describe().round(3).to_string())
+print("\nPer kelas jalan:")
+print(gvi.groupby("hw")[["gvi", "trotoar"]].agg(["count", "mean"]).round(3).to_string())
+print(f"\nFoto dengan trotoar >1% piksel: {(gvi.trotoar > 0.01).mean():.0%}")
+
+# Cek visual: hijau = vegetasi, kuning = rumput/tanah, oranye = trotoar. PERIKSA dengan mata.
+fig, axs = plt.subplots(2, 6, figsize=(18, 6))
+for k, (im, p) in enumerate(contoh):
+    mask = np.zeros((*p.shape, 4), dtype=np.uint8)
+    mask[p == lab["vegetation"]] = (0, 160, 0, 150)
+    mask[p == lab["terrain"]] = (230, 220, 60, 150)
+    mask[p == lab["sidewalk"]] = (255, 120, 0, 190)
+    m = Image.fromarray(mask).resize(im.size, Image.NEAREST)
+    axs[0, k].imshow(im); axs[0, k].axis("off")
+    axs[1, k].imshow(im); axs[1, k].imshow(m); axs[1, k].axis("off")
+plt.tight_layout(); plt.savefig("fig_gvi_cek_visual.png", dpi=110); plt.show()
+
+gvi.to_csv("gvi_sampel.csv", index=False)
+gpd.GeoDataFrame(gvi, geometry=gpd.points_from_xy(gvi.lon, gvi.lat), crs=4326).to_file("gvi_sampel.geojson", driver="GeoJSON")
+try:
+    from google.colab import files
+    with zipfile.ZipFile("hasil_gvi.zip", "w") as z:
+        for f in ["gvi_sampel.csv", "gvi_sampel.geojson", "fig_gvi_cek_visual.png"]:
+            z.write(f)
+    files.download("hasil_gvi.zip")
+except Exception:
+    pass

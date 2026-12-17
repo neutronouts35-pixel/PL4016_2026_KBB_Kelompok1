@@ -151,6 +151,9 @@ table.t td{border-top:2px solid #e4def7;padding:10px;height:44px}
 .wbar{display:flex;height:44px;border:3px solid var(--night);border-radius:12px;overflow:hidden;font-weight:700;font-size:13.5px;color:#fff;margin:8px 0}
 .wbar div{display:flex;align-items:center;justify-content:center;transition:flex .4s}
 .formula{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--night);color:var(--sun);border-radius:12px;padding:10px 14px;margin:8px 0;font-size:15px}
+.zid{background:#1d1b4b;color:#ffb703;border:2px solid #fff;border-radius:99px;font-weight:800;font-size:12px;text-align:center;line-height:18px;width:34px}
+.rid{background:#e8472f;color:#fff;border:2.5px solid #fff;border-radius:50%;font-weight:800;font-size:12px;text-align:center;line-height:19px;width:24px;height:24px}
+.lst{display:grid;gap:5px;margin:4px 0 8px}.lst button{text-align:left;border:2.5px solid var(--night);background:#fff;border-radius:10px;padding:5px 10px;font-size:13.5px;color:var(--night);font-family:inherit}.lst button:hover{background:#ffe9bd}
 .indi{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:12px 0}
 .indi div{background:#fff;border:3px solid var(--night);border-radius:14px;padding:10px 12px;font-size:14px;color:var(--night)}
 .indi b{display:block;font-size:15px;margin-bottom:2px;color:var(--violet)}
@@ -198,6 +201,7 @@ const IC={
  chart:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',
  scale:'<path d="M12 4v16M6 20h12M5 8h14M5 8l-3 7a3 3 0 006 0L5 8zM19 8l-3 7a3 3 0 006 0l-3-7z"/>',
  flag:'<path d="M5 21V4M5 4h12l-2 4 2 4H5"/>',
+ target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/>',
  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',
  eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'
 };
@@ -275,10 +279,10 @@ function scene(v){
  let inner='';
  const sky=`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${SK[2]}"/><stop offset=".55" stop-color="${SK[1]}"/><stop offset="1" stop-color="${SK[0]}"/></linearGradient></defs><rect width="1600" height="800" fill="url(#sky)"/><circle cx="1230" cy="${v==='putus'?210:250}" r="${v==='putus'?96:74}" fill="#fff1b8" opacity=".92"/>
   <g class="cloud" opacity=".85"><ellipse cx="200" cy="150" rx="90" ry="26" fill="#fff"/><ellipse cx="260" cy="130" rx="60" ry="24" fill="#fff"/></g><g class="cloud" style="animation-duration:150s;animation-delay:-60s" opacity=".7"><ellipse cx="200" cy="230" rx="110" ry="28" fill="#fff"/><ellipse cx="270" cy="212" rx="70" ry="24" fill="#fff"/></g>`;
- const hero1=human({x:hx,y:hero?590:592,s:1.32,shirt:'#2ec4b6',pack:'#e8472f',hair:'#2a1d1d',pants:'#2b2a4c',hijab:'#ffb703',dur:1.05});
+ const hero1=human({x:hx,y:hero?590:592,s:1.32,shirt:'#2ec4b6',pack:'#e8472f',hair:'#2a1d1d',pants:'#2b2a4c',dur:1.05});
  const folks=v==='pagi'?human({x:hx+420,y:588,s:1.2,shirt:'#ff7aa2',hair:'#2a1d1d',dur:1.1,flip:true,pants:'#3a3866'}).replace('<g transform','<g class="drl" style="animation-duration:20s" transform'):'';
  if(v==='akhir'){
-  const crowd=[[300,'#2ec4b6','#2a1d1d',1.25,'#ffb703'],[420,'#ffb703','#4a2f3f',1,''],[560,'#5b3fd0','#2a1d1d',1.15,'#ff7aa2']].map((p,i)=>`<g style="animation:walkin ${12+i*1.5}s linear infinite ${i*-2.6}s">${human({x:p[0],y:592,s:1.22,shirt:p[1],hair:p[2],dur:1.05,off:i*.2,hijab:p[4]||null,pack:i===0?'#e8472f':null})}</g>`).join('');
+  const crowd=[[300,'#2ec4b6','#2a1d1d',1.25,''],[420,'#ffb703','#4a2f3f',1,''],[560,'#5b3fd0','#2a1d1d',1.15,'#ff7aa2']].map((p,i)=>`<g style="animation:walkin ${12+i*1.5}s linear infinite ${i*-2.6}s">${human({x:p[0],y:592,s:1.22,shirt:p[1],hair:p[2],dur:1.05,off:i*.2,hijab:p[4]||null,pack:i===0?'#e8472f':null})}</g>`).join('');
   inner=`${sky}<g opacity=".9">${tile(mount)}</g><g>${tile(midcity)}</g><g>${viad}</g>${whoosh()}
    <g>${ruko(20,200,150,'#fff0d0','#e8472f')}${tree(300,1.1,'#188250','#2fa56e')}${tree(520,1.15,'#1f8a5b','#2fa56e')}${tree(760,1.1,'#188250','#2fa56e')}${tree(940,1.05,'#1f8a5b','#2fa56e')}</g>
    <g transform="translate(1130 560)"><rect x="0" y="-250" width="420" height="250" fill="#e8e2f7" stroke="#1d1b4b" stroke-width="4"/><rect x="-14" y="-268" width="448" height="26" fill="#5b3fd0"/><text x="210" y="-248" text-anchor="middle" font-size="19" font-weight="800" fill="#fff4e0">STASIUN PADALARANG</text><rect x="150" y="-130" width="120" height="130" fill="#2a3a63"/><rect x="170" y="-110" width="35" height="110" fill="#cfeeff"/><rect x="215" y="-110" width="35" height="110" fill="#cfeeff"/>${[30,300].map(x=>`<rect x="${x}" y="-210" width="80" height="60" fill="#cfeeff" stroke="#1d1b4b" stroke-width="3"/>`).join('')}</g>
@@ -333,16 +337,16 @@ const GAMES={
 /* ============ langkah ============ */
 const STEPS=[
  {ch:'Prolog',ic:'walk',stage:'scene',scene:'pagi',title:'Jam 05.40, Ngamprah.',cover:true,
-  html:'<p><b>Rani</b> (tokoh rekaan, tapi ceritanya nyata untuk banyak orang) harus naik kereta dari Stasiun Padalarang. Menurut peta di ponselnya: <b>15 menit jalan kaki</b>.</p><p>Ikut berjalan bersamanya. Kami akan menunjukkan apa yang terjadi, lalu mengukurnya dengan data.</p><p class="src">PL4016 Analitika dan Informatika Perkotaan · ITB · Kelompok 1</p>',next:'Ikut jalan'},
+  html:'<p><b>Faris</b>, anggota tim kami, jadi tokoh cerita ini. Pagi ini ia harus naik kereta dari Stasiun Padalarang. Menurut peta di ponselnya: <b>15 menit jalan kaki</b>.</p><p>Ikut berjalan bersamanya. Kisahnya ilustrasi dari pengalaman umum, bukan catatan kejadian nyata. Setelah itu kami ukur dengan data.</p><p class="src">PL4016 Analitika dan Informatika Perkotaan · ITB · Kelompok 1</p>',next:'Ikut jalan'},
  {ch:'Prolog',ic:'ask',stage:'scene',scene:'putus',title:'Lima menit lancar. Lalu trotoarnya habis.',bubble:'Permisi... awas, motor!',
-  html:'<p>Trotoar berhenti begitu saja. Di depannya selokan terbuka dan deretan motor parkir. Rani turun ke badan jalan. Angkot, motor, dan mobil lewat sejengkal dari tubuhnya.</p><p><b>Kalian orang Bandung, pasti pernah merasakannya.</b></p>'},
- {ch:'Prolog',ic:'ask',stage:'scene',scene:'ojek',title:'Di perempatan, Rani menyerah.',bubble:'Pesan ojek aja deh.',
-  html:'<p>Ia membuka aplikasi dan memesan ojek. Bukan karena malas berjalan, tapi karena jalannya tidak memberi pilihan.</p><p>Sekarang giliranmu. Jujur saja:</p><div class="opts" id="poll"><button class="opt" data-r="a">Sering banget mengalami yang seperti Rani</button><button class="opt" data-r="b">Kadang-kadang</button><button class="opt" data-r="c">Hampir tidak pernah</button></div><div id="pollr"></div>',
+  html:'<p>Trotoar berhenti begitu saja. Di depannya selokan terbuka dan deretan motor parkir. Faris turun ke badan jalan. Angkot, motor, dan mobil lewat sejengkal dari tubuhnya.</p><p><b>Kalian orang Bandung, pasti pernah merasakannya.</b></p>'},
+ {ch:'Prolog',ic:'ask',stage:'scene',scene:'ojek',title:'Di perempatan, Faris menyerah.',bubble:'Pesan ojek aja deh.',
+  html:'<p>Ia membuka aplikasi dan memesan ojek. Bukan karena malas berjalan, tapi karena jalannya tidak memberi pilihan.</p><p>Sekarang giliranmu. Jujur saja:</p><div class="opts" id="poll"><button class="opt" data-r="a">Sering banget mengalami yang seperti Faris</button><button class="opt" data-r="b">Kadang-kadang</button><button class="opt" data-r="c">Hampir tidak pernah</button></div><div id="pollr"></div>',
   setup(){
    const R={a:'Kamu tidak sendirian. Ini bukan soal mau atau tidak mau berjalan, tapi soal apakah jalannya memungkinkan.',b:'Itu cukup untuk membuat banyak orang memilih motor bahkan untuk jarak dekat. Kemungkinan itulah yang kami ukur.',c:'Mungkin rutemu memang ramah. Di Bandung Barat masih banyak ruas yang belum pernah diukur, dan itu yang kami kerjakan.'};
    document.querySelectorAll('#poll .opt').forEach(b=>b.onclick=()=>{document.querySelectorAll('#poll .opt').forEach(x=>x.disabled=true);b.classList.add('right');document.getElementById('pollr').innerHTML='<div class="reveal">'+R[b.dataset.r]+'</div>';window.pollDone=true;unlock();});
   },gate:true},
- {ch:'Latar',ic:'news',stage:'panel',dark:false,title:'Rani bukan satu-satunya',
+ {ch:'Latar',ic:'news',stage:'panel',dark:false,title:'Faris bukan satu-satunya',
   html:'<p>Di tiga kecamatan ini tinggal sekitar <b>496,6 ribu orang</b>, 26% penduduk Kabupaten Bandung Barat. Kepadatannya 3.670 sampai 5.834 jiwa per km². Di sini juga ada Stasiun Whoosh Padalarang.</p><div class="tl"><b>Singkatnya:</b> banyak orang, simpul kereta baru, tapi jalan kakinya belum tentu siap.</div><p class="src">Semua kartu di kanan membuka sumbernya.</p>',
   panel(){return `<div class="pin"><h3>Berita dan data pendukung</h3><p class="sub">Kota Bandung punya masalah trotoar yang sering diberitakan. Bandung Barat sedang menyiapkan simpul transportasi baru yang bergantung pada akses jalan kaki.</p>
    <div class="stats"><div class="stat"><b data-c="496.6" data-d="1">0</b><span>ribu jiwa di Padalarang, Ngamprah, dan Batujajar (BPS, KBB dalam Angka 2026)</span></div><div class="stat"><b data-c="18302">0</b><span>pejalan kaki jadi korban kecelakaan lalu lintas di Indonesia, 2024 (Polri)</span></div><div class="stat"><b data-c="116.6" data-d="1">0</b><span>km² wilayah studi kami</span></div></div>
@@ -350,7 +354,7 @@ const STEPS=[
  {ch:'Wilayah',ic:'pin',stage:'map',mapv:'wilayah',title:'Dari cerita ke data',
   html:'<p>Kami membagi wilayah studi menjadi <b>2.031 sel heksagon</b>, masing-masing sekitar 6,3 hektare (setara kotak 250 × 250 m). Tiga pertanyaan memandu analisis:</p><ul><li><b>Permintaan:</b> siapa yang paling butuh berjalan kaki?</li><li><b>Akses:</b> seberapa jauh layanan terjangkau, tersambung, dan layak dilalui?</li><li><b>Prioritas:</b> ruas mana yang harus ditangani lebih dulu?</li></ul><div class="tl"><b>Singkatnya:</b> kota dipecah jadi kotak-kotak kecil agar setiap kotak bisa dinilai.</div>'},
  {ch:'Permintaan',ic:'chart',stage:'panel',dark:false,title:'Di mana orang paling padat tinggal?',
-  html:'<p>Rani hanya satu orang. Untuk tahu siapa saja yang butuh berjalan kaki, kami memetakan <b>kepadatan penduduk</b> per sel. Makin biru, makin padat.</p><p>Pada peta SPI, <b>lingkaran biru</b> menandai area yang terjangkau dalam 15 menit jalan kaki dari titik layanan.</p><div class="tl"><b>Singkatnya:</b> sebagian besar sel biru tua (padat) ada di <b>luar</b> lingkaran. Banyak orang tinggal padat, tapi jauh dari jangkauan. Ini menunjukkan celah akses.</div><p class="src">Temuan awal. Persentase sel padat yang berada di luar jangkauan belum dihitung.</p>',
+  html:'<p>Faris hanya satu orang. Untuk tahu siapa saja yang butuh berjalan kaki, kami memetakan <b>kepadatan penduduk</b> per sel. Makin biru, makin padat.</p><p>Pada peta SPI, <b>lingkaran biru</b> menandai area yang terjangkau dalam 15 menit jalan kaki dari titik layanan.</p><div class="tl"><b>Singkatnya:</b> sebagian besar sel biru tua (padat) ada di <b>luar</b> lingkaran. Banyak orang tinggal padat, tapi jauh dari jangkauan.</div><p class="src">Hitungan kami pada jaringan jalan: dari penduduk di sel berskor prioritas ≥ 8, sekitar <b>50%</b> tinggal di sel yang hanya 25% atau kurang wilayahnya terjangkau 15 menit.</p>',
   panel(){return `<div class="pin"><h3>Kepadatan penduduk per sel</h3><p class="sub">Tangkapan layar dari ArcGIS Pro. Makin biru tua, makin padat. Penjelasan lengkap tentang SPI disampaikan langsung oleh anggota tim.</p>
    <div class="two"><figure class="fig"><img src="assets/img/peta_sum.jpg" alt="Peta kepadatan grid.SUM"><figcaption><b>grid.SUM</b><br>Statistik kepadatan per sel.</figcaption></figure>
    <figure class="fig"><img src="assets/img/peta_spi.jpg" alt="Peta SPI dengan lingkaran jangkauan"><figcaption><b>SPI + jangkauan 15 menit</b><br>Sel biru = padat. Lingkaran biru = area terjangkau.</figcaption></figure></div>
@@ -360,7 +364,7 @@ const STEPS=[
  {ch:'Jaringan',ic:'broken',stage:'map',mapv:'putus',title:'Jalan ada, tapi tersambung?',
   html:'<p>Kami mengubah jaringan jalan menjadi graf, lalu mencari bagian yang terpisah. Di dalam wilayah ada <b>17 potongan jaringan</b> yang terputus (±0,9 km) dan <b>33 kandidat missing link</b>, celah 3 sampai 30 meter yang jika disambung langsung menyatukan jalur.</p><div class="chips" id="cp"><button class="chip on" data-k="ml">Missing link (merah)</button><button class="chip on" data-k="kt">Potongan terputus (ungu)</button><button class="chip" data-k="edge">Tampilkan yang di batas</button></div><div class="reveal bad"><b>Koreksi jujur.</b> 74 kandidat lain dan 69 potongan lain menempel di batas wilayah. Data OSM kami terpotong di batas, jadi itu belum tentu keterputusan nyata.</div><div class="tl"><b>Singkatnya:</b> beberapa celah kecil bisa diperbaiki murah. Tapi ini kandidat dari data, belum dicek lapangan.</div>',
   setup(){document.querySelectorAll('#cp .chip').forEach(c=>c.onclick=()=>{c.classList.toggle('on');const on=c.classList.contains('on');if(c.dataset.k==='edge')M.edge(on);else M.toggle(c.dataset.k,on);});}},
- {ch:'Mata kamera',ic:'cam',stage:'map',mapv:'wilayah',title:'Tebak: seberapa banyak jalan yang terfoto?',game:'g3',reveal:'foto',tl:'Foto jalan menumpuk di jalan besar, jadi tidak bisa mewakili gang tempat Rani tinggal.'},
+ {ch:'Mata kamera',ic:'cam',stage:'map',mapv:'wilayah',title:'Tebak: seberapa banyak jalan yang terfoto?',game:'g3',reveal:'foto',tl:'Foto jalan menumpuk di jalan besar, jadi tidak bisa mewakili gang tempat Faris tinggal.'},
  {ch:'Di jalan',ic:'eye',stage:'panel',dark:true,title:'Apa yang terlihat dari jalan?',
   html:'<p>Dari 96.950 foto, kami menyegmentasi 546 foto jalan non-tol dengan model AI (SegFormer). Setiap piksel diberi label, lalu proporsi piksel <b>vegetasi</b> menjadi <b>Green View Index (GVI)</b>.</p><p>Geser tombol di kanan: dari foto asli ke apa yang "dilihat" model. Perhatikan oranye. Itu yang model sebut <i>sidewalk</i>.</p>',
   panel(){return `<div class="pin"><h3>Foto jalan di Bandung Barat, dibaca oleh model</h3><p class="sub">Delapan contoh foto dasbor dari Mapillary di wilayah studi.</p>
@@ -396,8 +400,21 @@ const STEPS=[
    document.querySelectorAll('#pr .chip').forEach(b=>b.onclick=()=>{const v=b.dataset.v.split(',');['D','P','K','Q'].forEach((k,i)=>document.getElementById('s'+k).value=v[i]);upd();});
    document.querySelectorAll('#sk .chip').forEach(b=>b.onclick=()=>{document.querySelectorAll('#sk .chip').forEach(x=>x.classList.toggle('on',x===b));const d=+b.dataset.d,a=100-d;const w=document.getElementById('wb').children;w[0].style.flex=d;w[0].textContent='Kepadatan (D) '+d+'%';[1,2,3].forEach(i=>w[i].style.flex=a/3);});
    upd();}},
- {ch:'Epilog',ic:'flag',stage:'scene',scene:'akhir',title:'Versi lain dari pagi Rani.',
-  html:'<p>Trotoar menerus, ada pohon peneduh, tidak ada motor parkir di jalurnya. Rani sampai di stasiun dalam 15 menit, tanpa harus berbagi jalan sempit dengan angkot dan motor.</p><p><b>Itu bukan kemewahan.</b> Itu yang kami coba ukur dan tunjukkan letaknya di peta, supaya yang diperbaiki lebih dulu adalah ruas yang paling dibutuhkan orang.</p><div class="tl"><b>Pesan kami:</b> berjalan kaki bukan soal mau atau tidak mau. Itu soal apakah kota memberi jalan.</div>'},
+ {ch:'Peta akhir',ic:'target',stage:'map',mapv:'final',fv:'prioritas',title:'Peta akhir: tiga pertanyaan, satu peta',
+  html:'<p>Semua lapisan kami gabungkan. Pilih satu pertanyaan, peta akan menjawabnya.</p><div class="chips" id="ft"><button class="chip" data-m="minta">1. Permintaan</button><button class="chip" data-m="akses">2. Akses</button><button class="chip on" data-m="prioritas">3. Prioritas</button></div><div id="ftx"></div><div class="chips" id="fl"><button class="chip on" data-k="tit">Zona dan buffer 400 m</button><button class="chip on" data-k="r10">10 ruas prioritas</button><button class="chip" data-k="poi">Fasilitas (POI)</button></div><div class="reveal bad"><b>Hasil sementara.</b> Skor prioritas dihitung dari data sekunder. Sebelum dijadikan dasar pembangunan, setiap lokasi perlu survei lapangan: lebar dan kondisi trotoar, penyeberangan, penerangan, dan parkir liar.</div>',
+  setup(){const T={minta:'<b>Siapa yang paling butuh berjalan kaki?</b> Sel biru tua adalah yang terpadat. 129 sel berskor tertinggi menampung <b>93 ribu orang</b>, 27% penduduk yang terpetakan.',akses:'<b>Seberapa jauh layanan terjangkau?</b> Warna menunjukkan bagian sel yang masuk jangkauan 15 menit (dengan lereng). Merah = hampir tak terjangkau. Titik ungu = fasilitas: <b>51% dari 275 titik menumpuk di tiga sel</b> di Padalarang.',prioritas:'<b>Ruas mana yang harus ditangani lebih dulu?</b> Makin merah tua, makin prioritas. <b>355 sel berskor 8 sampai 9</b> menampung 195 ribu orang (56%). Lingkaran kuning adalah 8 titik intervensi dan garis tebal 10 ruas 100 m.'};
+   const set=m=>{document.querySelectorAll('#ft .chip').forEach(x=>x.classList.toggle('on',x.dataset.m===m));
+    document.querySelectorAll('#fl .chip').forEach(x=>x.classList.toggle('on',x.dataset.k==='poi'?m==='akses':m==='prioritas'));$('ftx').innerHTML='<div class="tl">'+T[m]+'</div>';M.fin(m);};
+   document.querySelectorAll('#ft .chip').forEach(c=>c.onclick=()=>set(c.dataset.m));
+   document.querySelectorAll('#fl .chip').forEach(c=>c.onclick=()=>{c.classList.toggle('on');M.fl(c.dataset.k,c.classList.contains('on'));});
+   $('ftx').innerHTML='<div class="tl">'+T.prioritas+'</div>';},
+  after(){M.fin('prioritas');}},
+ {ch:'Peta akhir',ic:'target',stage:'map',mapv:'final',fv:'prioritas',title:'Dari peta ke lapangan',
+  html:'<p>Delapan <b>titik intervensi</b> adalah pusat kelompok sel berskor 9, tertimbang jumlah penduduk. Buffer 400 m (sekitar 5 menit jalan kaki) menandai area yang diprioritaskan untuk penambahan atau perbaikan ruas pejalan. Ketuk satu untuk melihatnya di peta.</p><div id="zl"></div><p style="margin:8px 0 4px"><b>10 ruas 100 m teratas</b></p><div id="rl"></div><div class="tl"><b>Catatan:</b> peringkat ruas memakai skor sel (40%), fasilitas dalam 100 m (20%), eksposur kelas jalan (20%), dan suhu permukaan (20%). Bobot ini usulan kami dan terbuka untuk diubah. Nama jalan belum tersedia di data, jadi ruas ditandai dengan fasilitas terdekat.</div><p class="src">Hasil sementara untuk disurvei, bukan keputusan pembangunan.</p>',
+  setup(){M.lists();},
+  after(){M.fin('prioritas');}},
+ {ch:'Epilog',ic:'flag',stage:'scene',scene:'akhir',title:'Versi lain dari pagi Faris.',
+  html:'<p>Trotoar menerus, ada pohon peneduh, tidak ada motor parkir di jalurnya. Faris sampai di stasiun dalam 15 menit, tanpa harus berbagi jalan sempit dengan angkot dan motor.</p><p><b>Itu bukan kemewahan.</b> Itu yang kami coba ukur dan tunjukkan letaknya di peta, supaya yang diperbaiki lebih dulu adalah ruas yang paling dibutuhkan orang.</p><div class="tl"><b>Pesan kami:</b> berjalan kaki bukan soal mau atau tidak mau. Itu soal apakah kota memberi jalan.</div>'},
  {ch:'Akhir',ic:'flag',stage:'panel',dark:true,final:true,title:'Pertanyaan untuk dibawa pulang',
   html:'<p>Ketuk setiap pertanyaan untuk melihat apa yang data kami katakan. Jawaban akhirnya ada padamu.</p>',
   panel(){const ok=Object.values(SC).filter(Boolean).length,n=Object.keys(GAMES).length;
@@ -409,13 +426,13 @@ const STEPS=[
    <div class="fcard">${ico('leaf')}<b>0,265</b>GVI terbobot, dan trotoar nyata di foto jauh lebih sedikit dari klaim model</div>
    <div class="fcard">${ico('sun')}<b>+3,8 °C</b>sel dalam jangkauan 15 menit lebih panas daripada yang di luar</div></div>
    <div class="qs" id="qs">
-    <button class="qc">Kapan terakhir kamu berjalan kaki lebih dari 10 menit di kotamu: itu pilihan, atau keterpaksaan?<span class="an">Rani tidak punya pilihan itu pagi tadi. Data kami menghitung berapa banyak sel yang punya pilihan itu: hanya 22%.</span></button>
+    <button class="qc">Kapan terakhir kamu berjalan kaki lebih dari 10 menit di kotamu: itu pilihan, atau keterpaksaan?<span class="an">Faris tidak punya pilihan itu pagi tadi. Data kami menghitung berapa banyak sel yang punya pilihan itu: hanya 22%.</span></button>
     <button class="qc">Kalau stasiun kereta cepat hanya nyaman dicapai dengan kendaraan pribadi, siapa yang tertinggal?<span class="an">Mereka yang tidak punya kendaraan, lansia, anak, dan penyandang disabilitas. Rata-rata kepadatan menyembunyikan mereka, jadi laporan kami mencatatnya sebagai batas klaim.</span></button>
     <button class="qc">Kalau hanya ada anggaran untuk satu ruas 100 meter, ruas mana yang kamu pilih, dan data apa yang kamu butuhkan untuk yakin?<span class="an">Itulah tujuan indeks ini: memilih ruas yang padat penduduknya, buruk aksesnya, dan panas. Foto dan survei lapangan menjadi pemeriksa terakhirnya.</span></button></div>
    <p style="font-size:20px;font-weight:700;color:#ffd08a;max-width:760px;margin:16px 0 6px">Besok pagi, saat kamu keluar rumah: berapa menit yang kamu percaya bisa kamu tempuh dengan berjalan kaki?</p>
    <p style="max-width:760px;font-size:14px;color:#cfc8ff">Keterbatasan: OSM belum lengkap untuk jalur pejalan, foto Mapillary tidak merata, LST berasal dari satu citra dan mengukur suhu permukaan (bukan suhu yang dirasakan), dan missing link adalah kandidat dari data. Hasil akhir indeks dan ruas prioritas sedang difinalisasi tim.</p>
    <div class="nav" style="margin-top:16px;flex-wrap:wrap;border:0;padding:0"><a class="btn" style="text-decoration:none;display:inline-block" href="laporan.html">Buka lampiran data dan metode</a><a class="btn ghost" style="text-decoration:none;display:inline-block" href="01_Data/grid_gabungan.csv">Unduh tabel grid</a><a class="btn ghost" style="text-decoration:none;display:inline-block" target="_blank" rel="noopener" href="https://github.com/neutronouts35-pixel/PL4016_2026_KBB_Kelompok1">Repositori</a></div>
-   <p class="tim">Tim: Faris Jundi Rabbani, Khaira Safina, Khansa Erlinda Yahya, Faqih Ahmad Zulfikar, Alissa Zikria. Rani adalah tokoh rekaan. Penggunaan AI (Claude, Anthropic) dijelaskan di lampiran. Data: OpenStreetMap contributors, Mapillary (CC BY-SA), BIG/TASWIL SRGI 2013, citra LST oleh tim.</p></div>`;},
+   <p class="tim">Tim: Faris Jundi Rabbani, Khaira Safina, Khansa Erlinda Yahya, Faqih Ahmad Zulfikar, Alissa Zikria. Kisah Faris adalah ilustrasi. Penggunaan AI (Claude, Anthropic) dijelaskan di lampiran. Data: OpenStreetMap contributors, Mapillary (CC BY-SA), BIG/TASWIL SRGI 2013, citra LST oleh tim.</p></div>`;},
   setup(){document.querySelectorAll('#qs .qc').forEach(b=>b.onclick=()=>b.classList.toggle('open'));}}
 ];
 STEPS.forEach((s,i)=>{if(s.title==='Tebak: benarkah ada trotoar?')s.panel=null;});
@@ -438,13 +455,23 @@ const M={map:null,ready:false,grid:null,ml:null,kt:null,gv:null,lst:null,bound:n
   L.control.zoom({position:'topright'}).addTo(this.map);
   this.tiles=L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{maxZoom:19,subdomains:'abcd',attribution:'© OpenStreetMap contributors © CARTO'}).addTo(this.map);
   const J=u=>fetch(u).then(r=>r.json());
-  return Promise.all([J('01_Data/grid_gabungan.geojson'),J('01_Data/kandidat_missing_links_osm.geojson'),J('01_Data/komponen_terputus_osm.geojson'),J('01_Data/gvi_gabungan.geojson'),J('01_Data/deliniasi_wilayah_studi.geojson')]).then(([g,m,k,v,b])=>{
+  return Promise.all([J('01_Data/grid_gabungan.geojson'),J('01_Data/kandidat_missing_links_osm.geojson'),J('01_Data/komponen_terputus_osm.geojson'),J('01_Data/gvi_gabungan.geojson'),J('01_Data/deliniasi_wilayah_studi.geojson'),J('01_Data/hex_prioritas.geojson'),J('01_Data/poi_fasilitas.geojson'),J('01_Data/titik_intervensi.geojson'),J('01_Data/zona_intervensi.geojson'),J('01_Data/ruas_prioritas_top10.geojson')]).then(([g,m,k,v,b,hx,po,ti,zo,r10])=>{
    this.grid=L.geoJSON(g,{style:{weight:.4,color:'#fff',fillColor:'#ffd08a',fillOpacity:.4},onEachFeature:(f,l)=>l.bindPopup(this.pop(f.properties))}).addTo(this.map);
    this.bound=L.geoJSON(b,{style:{color:'#1d1b4b',weight:3,fill:false,dashArray:'8 6'},interactive:false}).addTo(this.map);
    this.kt=L.geoJSON(k,{style:f=>f.properties.komp_dekat_batas?this.ES:{color:'#5b3fd0',weight:4,opacity:.95},interactive:false});
    this.ml=L.geoJSON(m,{style:f=>f.properties.dekat_batas?this.ES:{color:'#ff1744',weight:7,opacity:1}});
    const gc=x=>x<.1?'#e7f5c8':x<.2?'#b5e06a':x<.3?'#74c43a':x<.4?'#2f9e1f':'#0f6a1a';
    this.gv=L.geoJSON(v,{pointToLayer:(f,ll)=>L.circleMarker(ll,{radius:5,color:'#1d1b4b',weight:1,fillColor:gc(f.properties.gvi),fillOpacity:.95}),onEachFeature:(f,l)=>l.bindPopup(`<b>GVI ${f.properties.gvi.toFixed(3)}</b><br>${f.properties.hw} · ${f.properties.year}<br><a target="_blank" rel="noopener" href="https://www.mapillary.com/app/?pKey=${f.properties.id}">buka foto di Mapillary</a>`)});
+   this.hxd=hx;this.tid=ti;this.r10d=r10;
+   this.hx=L.geoJSON(hx,{style:()=>({weight:.3,color:'#fff',fillOpacity:.85}),onEachFeature:(f,l)=>l.bindPopup(this.hpop(f.properties))});
+   this.poi=L.geoJSON(po,{pointToLayer:(f,ll)=>L.circleMarker(ll,{radius:4.5,color:'#fff',weight:1.2,fillColor:'#5b3fd0',fillOpacity:.95}),onEachFeature:(f,l)=>l.bindPopup(`<b>${f.properties.nama||f.properties.kategori}</b><br>${f.properties.kategori}`)});
+   this.zon=L.geoJSON(zo,{style:{color:'#1d1b4b',weight:2,fill:false,dashArray:'5 4'},interactive:false});
+   this.tit=L.layerGroup(ti.features.map(f=>{const ll=[f.geometry.coordinates[1],f.geometry.coordinates[0]],p=f.properties;
+    const c=L.circle(ll,{radius:p.radius_m,color:'#1d1b4b',weight:2.5,fillColor:'#ffb703',fillOpacity:.32,dashArray:'6 4'});
+    const m=L.marker(ll,{icon:L.divIcon({className:'',html:`<div class="zid">${p.id}</div>`,iconSize:[34,22],iconAnchor:[17,11]})}).bindPopup(`<b>${p.id} · ${p.kecamatan||''}</b><br>${p.n_hex} sel skor 9, ±${fmt(Math.round(p.penduduk))} orang<br>LST rata-rata ${p.lst_rata.toFixed(1)} °C<br>Buffer ${p.radius_m} m`);
+    return L.layerGroup([c,m]);}));
+   this.r10=L.layerGroup(r10.features.map(f=>{const p=f.properties,cs=f.geometry.coordinates;const ll=cs.map(c=>[c[1],c[0]]);const mid=ll[Math.floor(ll.length/2)];
+    return L.layerGroup([L.polyline(ll,{color:'#1d1b4b',weight:11,opacity:.9}),L.polyline(ll,{color:'#ffb703',weight:6}),L.marker(mid,{icon:L.divIcon({className:'',html:`<div class="rid">${p.rank}</div>`,iconSize:[24,24],iconAnchor:[12,12]})}).bindPopup(`<b>Ruas #${p.rank}</b> · ${p.hw} · ${p.kecamatan||''}<br>Skor ruas ${p.skor_ruas}<br>Dekat: ${p.poi_terdekat} (${p.jarak_poi_m} m)`)]);}));
    this.map.createPane('lstp').style.zIndex=350;
    this.lst=L.imageOverlay('assets/img/lst_kbb.png',[[-6.93786860231188,107.4353638772],[-6.7899160750174,107.54909059217]],{pane:'lstp',opacity:.92});
    this.bounds=this.bound.getBounds(); this.ready=true;
@@ -459,16 +486,42 @@ const M={map:null,ready:false,grid:null,ml:null,kt:null,gv:null,lst:null,bound:n
   this.grid.setStyle(f=>{const c=this.color(f.properties[k],k);return {weight:.4,color:'#fff',fillColor:c||'#d9d4c8',fillOpacity:c?.85:.25};});
   this.legendOn(k);
  },
+FIN:{
+  minta:{k:'penduduk',c:[[156.28,'sampai 156 orang/sel'],[316.39,'156 sampai 316'],[513.59,'316 sampai 514'],[765.36,'514 sampai 765'],[1e9,'765 sampai 1.235']],p:['#e6eecf','#9bc4c1','#69a8b7','#4b7e98','#2e557a'],t:'Penduduk per sel (WorldPop)'},
+  akses:{k:'jangkau_lereng',c:[[.05,'kurang dari 5%'],[.25,'5 sampai 25%'],[.5,'25 sampai 50%'],[.75,'50 sampai 75%'],[2,'lebih dari 75%']],p:['#d63a24','#ff9f5a','#ffe08a','#9fd8c5','#2ec4b6'],t:'Wilayah sel terjangkau 15 menit'},
+  prioritas:{k:'skor',c:[[4,'skor 4'],[5,'skor 5'],[6,'skor 6'],[7,'skor 7'],[9,'skor 8 sampai 9']],p:['#ffffcc','#fed976','#fd8d3c','#e31a1c','#800026'],t:'Skor prioritas (tim)'}},
+ hpop(p){const f=(v,d=0)=>v===null||v===undefined||Number.isNaN(v)?'-':Number(v).toFixed(d);return `<b>Sel ${p.GRID_ID}</b> · ${p.kecamatan||''}<br>Skor prioritas: <b>${f(p.skor)}</b> (${p.kelas})<br>Penduduk: ${p.penduduk==null?'-':fmt(Math.round(p.penduduk))}<br>Suhu permukaan: ${f(p.lst,1)} °C<br>Fasilitas (POI): ${p.poi_n}<br>Terjangkau 15 menit: ${Math.round(p.jangkau_lereng*100)}%`;},
+ fin(m){
+  if(!this.ready)return;
+  this.finM=m;const F=this.FIN[m];
+  [this.grid,this.ml,this.kt,this.gv,this.lst].forEach(l=>{if(this.map.hasLayer(l))this.map.removeLayer(l);});
+  if(!this.map.hasLayer(this.hx))this.hx.addTo(this.map);
+  this.hx.setStyle(f=>{const v=f.properties[F.k];if(v===null||v===undefined||Number.isNaN(v))return {weight:.3,color:'#fff',fillColor:'#d9d4c8',fillOpacity:.3};let i=0;while(i<F.c.length-1&&v>F.c[i][0])i++;return {weight:.3,color:'#fff',fillColor:F.p[i],fillOpacity:.88};});
+  this.legendOff();this.legend=L.control({position:'bottomright'});this.legend.onAdd=()=>{const d=L.DomUtil.create('div','legend');d.innerHTML='<b>'+F.t+'</b>'+F.c.map((c,i)=>`<div><i style="background:${F.p[i]}"></i>${c[1]}</div>`).join('')+'<div><i style="background:#d9d4c8"></i>tidak ada data</div>';return d;};this.legend.addTo(this.map);
+  const on=k=>{const b=document.querySelector('#fl .chip[data-k="'+k+'"]');return b?b.classList.contains('on'):(k!=='poi');};
+  this.fl('poi',on('poi'));this.fl('tit',on('tit'));this.fl('r10',on('r10'));
+  if(this.bound)this.bound.bringToFront();
+ },
+ fl(k,on){const l=this[k];if(!l)return;if(on){if(!this.map.hasLayer(l))l.addTo(this.map);}else if(this.map.hasLayer(l))this.map.removeLayer(l);},
+ lists(){
+  const z=$('zl'),r=$('rl');if(!z||!r)return;
+  z.innerHTML='<div class="lst">'+this.tid.features.map((f,i)=>{const p=f.properties;return `<button data-z="${i}"><b>${p.id}</b> ${p.kecamatan||''} · ${fmt(Math.round(p.penduduk))} orang · ${p.n_hex} sel</button>`;}).join('')+'</div>';
+  r.innerHTML='<div class="lst">'+this.r10d.features.map((f,i)=>{const p=f.properties;return `<button data-r="${i}"><b>#${p.rank}</b> ${p.hw} · ${p.kecamatan||''} · dekat ${p.poi_terdekat} · skor ${p.skor_ruas}</button>`;}).join('')+'</div>';
+  z.querySelectorAll('button').forEach(b=>b.onclick=()=>{const f=this.tid.features[+b.dataset.z];this.map.setView([f.geometry.coordinates[1],f.geometry.coordinates[0]],15);});
+  r.querySelectorAll('button').forEach(b=>b.onclick=()=>{const f=this.r10d.features[+b.dataset.r],cs=f.geometry.coordinates,c=cs[Math.floor(cs.length/2)];this.map.setView([c[1],c[0]],17);});
+ },
  lstOn(){this.legendOff();this.lst.addTo(this.map);this.grid.setStyle({weight:.3,color:'#fff',fillColor:'#fff',fillOpacity:0});this.legend=L.control({position:'bottomright'});this.legend.onAdd=()=>{const d=L.DomUtil.create('div','legend');d.innerHTML='<b>Suhu permukaan (LST)</b><span class="grad"></span><span class="gl"><span>27 °C</span><span>42 °C</span></span>';return d;};this.legend.addTo(this.map);},
  legendOff(){if(this.legend){this.map.removeControl(this.legend);this.legend=null;}},
  legendOn(k){this.legendOff();const s=this.SPEC[k],p=s.p||this.PAL;this.legend=L.control({position:'bottomright'});this.legend.onAdd=()=>{const d=L.DomUtil.create('div','legend');d.innerHTML=s.c.map((c,i)=>`<div><i style="background:${p[i]}"></i>${c[1]}</div>`).join('')+'<div><i style="background:#d9d4c8"></i>tidak ada nilai</div>';return d;};this.legend.addTo(this.map);},
  toggle(k,on){const l=this[k];if(!l)return;on?l.addTo(this.map):this.map.removeLayer(l);},
  view(){const d=innerWidth>1000;this.map.invalidateSize();this.map.fitBounds(this.bounds,d?{paddingTopLeft:[520,70],paddingBottomRight:[20,20]}:{paddingTopLeft:[10,70],paddingBottomRight:[10,330]});},
- mode(v){
+ mode(v,st){
   if(!this.ready)return;
-  [this.ml,this.kt,this.gv,this.lst].forEach(l=>this.map.removeLayer(l));
+  [this.ml,this.kt,this.gv,this.lst,this.hx,this.poi,this.tit,this.r10].forEach(l=>{if(this.map.hasLayer(l))this.map.removeLayer(l);});
+  if(!this.map.hasLayer(this.grid))this.grid.addTo(this.map);
   this.legendOff();
   if(v==='wilayah')this.shade(null);
+  if(v==='final'){this.fin(st.fv||'prioritas');}
   if(v==='putus'){this.shade(null);this.grid.setStyle({fillOpacity:.15});this.kt.addTo(this.map);this.ml.addTo(this.map);this.ml.bringToFront();}
   if(v==='gvi'){this.shade(null);this.grid.setStyle({fillOpacity:.15});this.gv.addTo(this.map);
    this.legend=L.control({position:'bottomright'});this.legend.onAdd=()=>{const d=L.DomUtil.create('div','legend');d.innerHTML=[['#e7f5c8','< 0,1'],['#b5e06a','0,1 sampai 0,2'],['#74c43a','0,2 sampai 0,3'],['#2f9e1f','0,3 sampai 0,4'],['#0f6a1a','≥ 0,4']].map(x=>`<div><i style="background:${x[0]}"></i>GVI ${x[1]}</div>`).join('');return d;};this.legend.addTo(this.map);}
@@ -519,7 +572,7 @@ function go(i){
   pa.classList.add('on');
   pa.querySelectorAll('[data-c]').forEach(countUp);
  }
- if(st.stage==='map'){mb.classList.add('on');const run=()=>{M.mode(st.mapv);};M.ready?run():M.init().then(run);}
+ if(st.stage==='map'){mb.classList.add('on');const run=()=>{M.mode(st.mapv,st);if(st.after)st.after();};M.ready?run():M.init().then(run);}
  /* kartu */
  const g=$('guide');
  let body=`<span class="kick">${ico(st.ic)}${st.ch}</span><h2>${st.title}</h2>`;
