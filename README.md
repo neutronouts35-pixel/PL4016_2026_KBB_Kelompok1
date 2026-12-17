@@ -40,3 +40,6 @@ Data jalan OSM dipotong pada batas wilayah studi. Karena itu 74 dari 107 kandida
 
 ## Situs perjalanan
 index.html = situs bernarasi (14 langkah, ada tebak-tebakan). laporan.html = lampiran data gaya laporan. Slot "Penjelasan SPI" dan tabel MCDA sengaja kosong untuk diisi anggota tim yang menjelaskan.
+
+## Pembaruan 18 Des 2026
+index.html dirombak menjadi cerita berpemandu (tokoh rekaan Rani), ditambah langkah kepadatan penduduk (SPI), LST, dan parameter MCDA dari laporan kelompok. Data baru: 01_Data/lst_kbb_30m.tif dan kolom lst_rata pada grid_gabungan.

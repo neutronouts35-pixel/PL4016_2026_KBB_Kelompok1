@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jalan Kaki di Bandung Barat | Perjalanan 15 Menit | PL4016 Kelompok 1</title>
+<title>15 Menit Menuju Stasiun | Jalan Kaki di Bandung Barat | PL4016 Kelompok 1</title>
 <meta name="description" content="Perjalanan berpemandu: seberapa jauh kita bisa berjalan kaki di Padalarang, Ngamprah, dan Batujajar? Data, peta, dan tebakan. PL4016 Analitika dan Informatika Perkotaan, ITB.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -31,6 +31,7 @@ a{color:var(--violet)}
 #stage{position:fixed;inset:0;overflow:hidden}
 #scene,#panel,#mapbox{position:absolute;inset:0;display:none}
 #scene.on,#panel.on,#mapbox.on{display:block}
+@media(max-width:1000px){.hero-t{right:auto;left:4%;top:8px;max-width:70%}.hero-t b{font-size:26px;margin-top:4px}.hero-t small{font-size:10px}#scene{bottom:auto;height:46vh;top:56px;background:#2c2a40}}
 #scene svg{width:100%;height:100%;display:block}
 #map{position:absolute;inset:0;background:#f3ead8}
 #panel{overflow:auto;padding:84px 28px 28px 540px;background:radial-gradient(1200px 600px at 80% 0,#ffd9a0 0,transparent 60%),linear-gradient(160deg,#fff1d6,#ffd9d0 55%,#e6dcff)}
@@ -109,30 +110,50 @@ table.t td{border-top:2px solid #e4def7;padding:10px;height:44px}
 .fcard svg{width:26px;height:26px;stroke:var(--sun);margin-bottom:6px}
 .tim{font-size:13.5px;color:#cfc8ff;margin-top:12px}
 /* ===== adegan ===== */
-.bub{position:absolute;z-index:5;background:#fff;border:3px solid var(--night);border-radius:18px;padding:8px 14px;font-weight:600;font-size:14.5px;max-width:230px;box-shadow:4px 4px 0 var(--night);animation:bubin 8s infinite}
-.bub:after{content:"";position:absolute;left:28px;bottom:-14px;width:18px;height:18px;background:#fff;border-right:3px solid var(--night);border-bottom:3px solid var(--night);transform:rotate(45deg) skew(10deg,10deg)}
-@keyframes bubin{0%,6%{opacity:0;transform:translateY(8px)}12%,70%{opacity:1;transform:none}80%,100%{opacity:0}}
-.cloud{animation:drift 90s linear infinite}
-.mt{animation:drift2 140s linear infinite alternate}
+.bub{position:absolute;z-index:5;background:#fff;border:3px solid var(--night);border-radius:18px;padding:8px 14px;font-weight:600;font-size:14.5px;max-width:240px;box-shadow:4px 4px 0 var(--night);animation:bubin 9s infinite}
+.bub:after{content:"";position:absolute;left:30px;bottom:-14px;width:18px;height:18px;background:#fff;border-right:3px solid var(--night);border-bottom:3px solid var(--night);transform:rotate(45deg) skew(10deg,10deg)}
+@keyframes bubin{0%,5%{opacity:0;transform:translateY(8px)}11%,72%{opacity:1;transform:none}82%,100%{opacity:0}}
+.L{animation:scrollL linear infinite}
+@keyframes scrollL{to{transform:translateX(-1600px)}}
+.drv{animation:drvR linear infinite}.drl{animation:drvL linear infinite}
+@keyframes drvR{from{transform:translateX(-420px)}to{transform:translateX(1900px)}}
+@keyframes drvL{from{transform:translateX(1900px)}to{transform:translateX(-420px)}}
+.cloud{animation:drift 110s linear infinite}
 @keyframes drift{from{transform:translateX(-300px)}to{transform:translateX(1900px)}}
-@keyframes drift2{from{transform:translateX(-40px)}to{transform:translateX(40px)}}
-.car1{animation:drive 14s linear infinite}.car2{animation:drive2 11s linear infinite 3s}.mot{animation:drive 7s linear infinite 1s}
-@keyframes drive{from{transform:translateX(-400px)}to{transform:translateX(1900px)}}
-@keyframes drive2{from{transform:translateX(1900px)}to{transform:translateX(-400px)}}
-.w1{animation:walk 24s linear infinite}.w2{animation:walk 32s linear infinite -10s}.w3{animation:walk 28s linear infinite -4s}.w4{animation:walkl 30s linear infinite -14s}
-@keyframes walk{from{transform:translateX(-200px)}to{transform:translateX(1800px)}}
-@keyframes walkl{from{transform:translateX(1800px)}to{transform:translateX(-200px)}}
-.leg,.arm{transform-box:fill-box;transform-origin:50% 5%}
-.leg.a,.arm.b{animation:swA .8s ease-in-out infinite alternate}
-.leg.b,.arm.a{animation:swB .8s ease-in-out infinite alternate}
-@keyframes swA{from{transform:rotate(-26deg)}to{transform:rotate(26deg)}}
-@keyframes swB{from{transform:rotate(26deg)}to{transform:rotate(-26deg)}}
-.bob{animation:bob .4s ease-in-out infinite alternate}
-@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-3px)}}
+.train{animation:trainx 15s linear infinite}
+@keyframes trainx{0%,18%{transform:translateX(-900px)}62%,100%{transform:translateX(1900px)}}
 .dash{animation:dash 1.2s linear infinite}
 @keyframes dash{to{stroke-dashoffset:-60}}
+.pulse{animation:pulse 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{50%{transform:scale(1.12)}}
+.hero-t{position:absolute;z-index:4;right:5%;top:15%;color:#fff;text-shadow:0 3px 0 rgba(29,27,75,.55);max-width:40%}
+.hero-t small{display:inline-block;background:var(--night);color:var(--sun);border-radius:99px;padding:3px 14px;font-weight:700;font-size:12px;letter-spacing:.08em;text-shadow:none}
+.hero-t b{display:block;font-size:clamp(34px,5.4vw,78px);line-height:1;font-weight:800;margin-top:10px;letter-spacing:-.02em}
+.sc-cap{position:absolute;z-index:4;right:4%;bottom:5%;background:rgba(29,27,75,.82);color:var(--cream);border-radius:14px;padding:6px 14px;font-size:13px;font-weight:600}
 .legend{background:#fffaf0;padding:10px 12px;border-radius:12px;border:3px solid var(--night);font-size:13px;line-height:1.55;box-shadow:4px 4px 0 var(--night)}
 .legend i{display:inline-block;width:14px;height:14px;margin-right:6px;vertical-align:-2px;border-radius:3px;border:1.5px solid var(--night)}
+.legend .grad{display:block;width:180px;height:12px;border-radius:6px;border:2px solid var(--night);background:linear-gradient(90deg,#2ec4b6,#fdf1c9,#ffb703,#d63a24,#5b1a3a);margin:4px 0 2px}
+.legend .gl{display:flex;justify-content:space-between;font-size:12px}
+.tl{background:#fff4d6;border-left:6px solid var(--sun);border-radius:6px 14px 14px 6px;padding:8px 12px;margin:10px 0 4px;font-size:14.5px;color:#2d2a5e}
+.tl b{color:var(--coral2)}
+.qs{display:grid;gap:12px;margin:12px 0}
+.qc{border:3px solid var(--cream);border-radius:18px;padding:14px 16px;background:rgba(255,255,255,.08);color:var(--cream);text-align:left;cursor:pointer;font-weight:600;font-size:16.5px;transition:background .2s,transform .12s}
+.qc:hover{background:rgba(255,255,255,.18);transform:translateX(4px)}
+.qc .an{display:none;margin-top:8px;font-weight:400;font-size:14px;color:#ffe3b3}
+.qc.open{background:rgba(255,183,3,.16);border-color:var(--sun)}.qc.open .an{display:block}
+.calc{background:#fff;border:3px solid var(--night);border-radius:18px;box-shadow:6px 6px 0 var(--night);padding:16px;color:var(--night)}
+.calc .row{display:grid;grid-template-columns:150px 1fr 44px;gap:10px;align-items:center;margin:6px 0;font-size:14.5px;font-weight:600}
+.calc input[type=range]{width:100%;accent-color:var(--coral2)}
+.calc .out{display:flex;align-items:center;gap:14px;margin-top:10px;border-top:2px dashed #d9cfae;padding-top:12px}
+.calc .out b{font-size:40px;line-height:1;color:var(--violet)}
+.meter{flex:1;height:16px;border-radius:99px;background:linear-gradient(90deg,#2ec4b6,#ffb703,#d63a24);position:relative;border:2.5px solid var(--night)}
+.meter i{position:absolute;top:-6px;width:8px;height:26px;border-radius:4px;background:var(--night);transition:left .25s}
+.wbar{display:flex;height:44px;border:3px solid var(--night);border-radius:12px;overflow:hidden;font-weight:700;font-size:13.5px;color:#fff;margin:8px 0}
+.wbar div{display:flex;align-items:center;justify-content:center;transition:flex .4s}
+.formula{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--night);color:var(--sun);border-radius:12px;padding:10px 14px;margin:8px 0;font-size:15px}
+.indi{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:12px 0}
+.indi div{background:#fff;border:3px solid var(--night);border-radius:14px;padding:10px 12px;font-size:14px;color:var(--night)}
+.indi b{display:block;font-size:15px;margin-bottom:2px;color:var(--violet)}
 .leaflet-container{font-family:inherit}
 @media(max-width:1000px){
  #panel{padding:76px 14px 54vh 14px}
@@ -177,51 +198,111 @@ const IC={
  chart:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',
  scale:'<path d="M12 4v16M6 20h12M5 8h14M5 8l-3 7a3 3 0 006 0L5 8zM19 8l-3 7a3 3 0 006 0l-3-7z"/>',
  flag:'<path d="M5 21V4M5 4h12l-2 4 2 4H5"/>',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',
  eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'
 };
 const ico=(n,s)=>`<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"${s?` style="${s}"`:''}>${IC[n]}</svg>`;
 const fmt=n=>Number(n).toLocaleString('id-ID');
 
 /* ============ adegan jalan beranimasi ============ */
-function person(x,y,sc,shirt,cls,flip){
- return `<g transform="translate(${x} ${y}) scale(${flip?-sc:sc} ${sc})"><g class="${cls}"><g class="bob">
- <g class="arm a"><rect x="-4" y="-62" width="7" height="28" rx="3.5" fill="#f2b38a"/></g>
- <g class="leg a"><rect x="-6" y="-33" width="9" height="36" rx="4" fill="#2b2a4c"/><rect x="-7" y="1" width="14" height="6" rx="3" fill="#111"/></g>
- <g class="leg b"><rect x="-3" y="-33" width="9" height="36" rx="4" fill="#3a3866"/><rect x="-4" y="1" width="14" height="6" rx="3" fill="#111"/></g>
- <path d="M-12 -64 Q0 -72 12 -64 L10 -30 L-10 -30 Z" fill="${shirt}"/>
- <circle cx="0" cy="-76" r="10" fill="#f2b38a"/><path d="M-10 -78 Q-4 -92 10 -80 Q8 -84 0 -86 Q-8 -86 -10 -78Z" fill="#2a1d1d"/>
- <g class="arm b"><rect x="-3" y="-62" width="7" height="28" rx="3.5" fill="#e9a37c"/></g>
- </g></g></g>`;
+const HX=()=>innerWidth>1000?1060:800;
+function human(o){
+ const d=o.dur||1.0,off=o.off||0,sk=o.skin||'#f1b68e',hair=o.hair||'#2a1d1d',pants=o.pants||'#2b2a4c',shoe=o.shoe||'#171528';
+ const leg=(c,ph)=>`<g transform="translate(0 -44)"><g><animateTransform attributeName="transform" type="rotate" values="-28;28;-28" dur="${d}s" begin="${off+ph}s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".45 0 .55 1;.45 0 .55 1"/>
+  <rect x="-5.5" y="-2" width="11" height="24" rx="5.5" fill="${c}"/><g transform="translate(0 20)"><g><animateTransform attributeName="transform" type="rotate" values="6;48;6" dur="${d}s" begin="${off+ph-d*.22}s" repeatCount="indefinite"/>
+  <rect x="-4.8" y="-2" width="9.6" height="24" rx="4.8" fill="${c}"/><path d="M-5 19 h13 q4 0 4 5 h-17z" fill="${shoe}"/></g></g></g></g>`;
+ const arm=(c,ph)=>`<g transform="translate(0 -80)"><g><animateTransform attributeName="transform" type="rotate" values="26;-26;26" dur="${d}s" begin="${off+ph}s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".45 0 .55 1;.45 0 .55 1"/>
+  <rect x="-4.2" y="-3" width="8.4" height="21" rx="4.2" fill="${c}"/><g transform="translate(0 16)"><g transform="rotate(22)"><rect x="-3.8" y="-2" width="7.6" height="20" rx="3.8" fill="${sk}"/></g></g></g></g>`;
+ const body=o.still?'':`<animateTransform attributeName="transform" type="translate" values="0 0;0 -2.6;0 0" dur="${d/2}s" begin="${off}s" repeatCount="indefinite"/>`;
+ return `<g transform="translate(${o.x} ${o.y}) scale(${(o.flip?-1:1)*o.s} ${o.s})">
+ ${leg(pants,d/2)}<g>${body}
+ ${o.pack?`<rect x="-24" y="-82" width="16" height="32" rx="6" fill="${o.pack}"/>`:''}
+ ${arm('#e9a37c',d/2)}
+ <path d="M-13 -82 q13 -9 26 0 l-3 40 h-20z" fill="${o.shirt}"/><path d="M-13 -82 q13 -9 26 0 l-1 8 q-12 -6 -24 0z" fill="rgba(255,255,255,.28)"/>
+ <rect x="-3" y="-90" width="7" height="9" rx="3" fill="${sk}"/>
+ ${o.hijab?`<path d="M-14 -96 q-1 -19 15 -18 q14 1 14 17 q0 10 -5 18 l-22 0 q-2 -8 -2 -17z" fill="${o.hijab}"/><ellipse cx="5" cy="-97" rx="8" ry="9.5" fill="${sk}"/><circle cx="8" cy="-98" r="1.5" fill="#2a1d1d"/>`:`<circle cx="1" cy="-98" r="11.5" fill="${sk}"/><path d="M-11 -99 q1 -14 13 -13 q11 1 11 11 q-5 -6 -13 -6 q-7 0 -11 8z" fill="${hair}"/><circle cx="7" cy="-98" r="1.5" fill="#2a1d1d"/>`}
+ ${arm(sk,0)}</g>${leg('#3a3866',0)}</g>`;
 }
+function wheel(cx,cy,r){return `<g transform="translate(${cx} ${cy})"><circle r="${r}" fill="#171528"/><circle r="${r*.55}" fill="#9a94c2"/><g><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="${(r/16*.5).toFixed(2)}s" repeatCount="indefinite"/><path d="M${-r*.55} 0H${r*.55}M0 ${-r*.55}V${r*.55}" stroke="#171528" stroke-width="3"/></g></g>`;}
+function motor(x,y,s,c,rider,flip,pass){return `<g transform="translate(${x} ${y}) scale(${flip?-s:s} ${s})">
+ ${wheel(14,-16,16)}${wheel(80,-16,16)}
+ <path d="M16 -20 L30 -46 L66 -46 L78 -30 L80 -18 Z" fill="${c}" stroke="#171528" stroke-width="2.5" stroke-linejoin="round"/>
+ <path d="M72 -44 L80 -16" stroke="#171528" stroke-width="6" stroke-linecap="round"/><path d="M70 -70 L82 -64" stroke="#171528" stroke-width="6" stroke-linecap="round"/><path d="M72 -44 L72 -68" stroke="#171528" stroke-width="5"/>
+ <circle cx="86" cy="-60" r="5" fill="#fff6a8"/><rect x="28" y="-54" width="38" height="9" rx="4.5" fill="#171528"/>
+ ${rider?`<g transform="translate(54 -52)"><rect x="-9" y="-36" width="18" height="38" rx="8" fill="${rider}"/><circle cx="2" cy="-46" r="10" fill="#f1b68e"/><path d="M-8 -48 q1 -15 12 -14 q11 1 11 14z" fill="#e8472f"/><path d="M4 -28 L20 -16" stroke="#f1b68e" stroke-width="7" stroke-linecap="round"/><rect x="-1" y="0" width="12" height="22" rx="5" fill="#2b2a4c"/></g>`:''}
+ ${pass?`<g transform="translate(32 -52)"><rect x="-17" y="-30" width="13" height="26" rx="5" fill="${pass.pack}"/><rect x="-9" y="-36" width="18" height="38" rx="8" fill="${pass.shirt}"/><circle cx="2" cy="-46" r="10" fill="#f1b68e"/><path d="M-8 -48 q1 -15 12 -14 q11 1 11 14z" fill="#ffb703"/><path d="M6 -26 L22 -12" stroke="#f1b68e" stroke-width="7" stroke-linecap="round"/><rect x="-1" y="0" width="12" height="22" rx="5" fill="#2b2a4c"/></g>`:''}
+ </g>`;}
+function mobil(x,y,c,w,wc){return `<g transform="translate(${x} ${y})"><rect x="0" y="-62" width="${w}" height="54" rx="14" fill="${c}"/><rect x="22" y="-92" width="${w*.62}" height="36" rx="11" fill="${c}"/>
+ <rect x="32" y="-86" width="${w*.19}" height="24" rx="4" fill="#d8f4ff"/><rect x="${32+w*.21}" y="-86" width="${w*.19}" height="24" rx="4" fill="#d8f4ff"/><rect x="${32+w*.42}" y="-86" width="${w*.15}" height="24" rx="4" fill="#d8f4ff"/>
+ <rect x="0" y="-36" width="${w}" height="7" fill="${wc||'#ffb703'}"/><rect x="${w-10}" y="-44" width="10" height="8" rx="3" fill="#fff6a8"/>${wheel(48,-6,17)}${wheel(w-48,-6,17)}</g>`;}
+function angkot(x,y,c,stripe){return `<g transform="translate(${x} ${y})"><rect x="0" y="-80" width="236" height="72" rx="12" fill="${c}"/><rect x="170" y="-80" width="66" height="72" rx="14" fill="${c}"/>
+ <rect x="14" y="-70" width="42" height="28" rx="4" fill="#d8f4ff"/><rect x="62" y="-70" width="42" height="28" rx="4" fill="#d8f4ff"/><rect x="110" y="-70" width="42" height="28" rx="4" fill="#d8f4ff"/><path d="M176 -70 h42 l12 30 h-54z" fill="#d8f4ff"/>
+ <rect x="0" y="-36" width="236" height="9" fill="${stripe}"/><text x="14" y="-14" font-size="12" font-weight="800" fill="#fff">ANGKOT</text><rect x="228" y="-44" width="8" height="8" rx="3" fill="#fff6a8"/>${wheel(54,-6,18)}${wheel(196,-6,18)}</g>`;}
+const tree=(x,s,c1,c2)=>`<g transform="translate(${x} 560) scale(${s})"><rect x="-6" y="-70" width="12" height="70" fill="#5a3a2a"/><circle cx="0" cy="-104" r="46" fill="${c1}"/><circle cx="-34" cy="-78" r="30" fill="${c2}"/><circle cx="32" cy="-82" r="32" fill="${c1}"/></g>`;
+const house=(x,w,h,c,r)=>`<g transform="translate(${x} 560)"><rect x="0" y="${-h}" width="${w}" height="${h}" fill="${c}"/><path d="M-8 ${-h} L${w/2} ${-h-46} L${w+8} ${-h}Z" fill="${r}"/><rect x="${w*.14}" y="${-h*.62}" width="${w*.22}" height="${h*.3}" fill="#ffe8a8"/><rect x="${w*.62}" y="${-h*.62}" width="${w*.22}" height="${h*.3}" fill="#ffe8a8"/><rect x="${w*.4}" y="${-h*.4}" width="${w*.2}" height="${h*.4}" fill="#4a2f3f"/></g>`;
+const ruko=(x,w,h,c,aw)=>`<g transform="translate(${x} 560)"><rect x="0" y="${-h}" width="${w}" height="${h}" fill="${c}"/><rect x="${w*.08}" y="${-h*.72}" width="${w*.84}" height="${h*.22}" fill="#cfe9ff" opacity=".9"/><path d="M-4 ${-h*.42} h${w+8} l-6 18 h${-(w-4)}z" fill="${aw}"/><rect x="${w*.12}" y="${-h*.36}" width="${w*.76}" height="${h*.36}" fill="#3a2f4a" opacity=".85"/></g>`;
+const pole=x=>`<g transform="translate(${x} 566)"><rect x="-4" y="-260" width="8" height="260" fill="#3a2f4a"/><rect x="-36" y="-250" width="72" height="6" fill="#3a2f4a"/></g>`;
+const tile=(f,dx)=>`<g>${f}</g><g transform="translate(1600 0)">${f}</g>`;
+function whoosh(){return `<g class="train"><g transform="translate(0 322)"><path d="M0 -26 H520 Q580 -26 610 0 Q580 14 520 14 H0z" fill="#f4f6fb" stroke="#1d1b4b" stroke-width="3"/><rect x="0" y="-4" width="560" height="8" fill="#e8472f"/>
+ ${[40,110,180,250,320,390,460].map(x=>`<rect x="${x}" y="-18" width="40" height="12" rx="3" fill="#2a3a63"/>`).join('')}<path d="M560 -22 q40 2 50 22" stroke="#2a3a63" stroke-width="3" fill="none"/></g></g>`;}
 function scene(v){
- const sk={dawn:['#ffd29a','#ff8fa3','#6a4c93'],dusk:['#ffb199','#b36ac2','#1d1b4b'],noon:['#bfe9ff','#ffe9b8','#ffd29a']}[v]||['#ffd29a','#ff8fa3','#6a4c93'];
- const tree=(x,s)=>`<g transform="translate(${x} 560) scale(${s})"><rect x="-6" y="-70" width="12" height="70" fill="#5a3a2a"/><circle cx="0" cy="-100" r="46" fill="#1f8a5b"/><circle cx="-34" cy="-76" r="30" fill="#2fa56e"/><circle cx="32" cy="-80" r="32" fill="#188250"/></g>`;
- const house=(x,w,h,c,r)=>`<g transform="translate(${x} 560)"><rect x="0" y="${-h}" width="${w}" height="${h}" fill="${c}"/><path d="M-8 ${-h} L${w/2} ${-h-46} L${w+8} ${-h}Z" fill="${r}"/><rect x="${w*.15}" y="${-h*.6}" width="${w*.22}" height="${h*.3}" fill="#ffe8a8"/><rect x="${w*.6}" y="${-h*.6}" width="${w*.22}" height="${h*.3}" fill="#ffe8a8"/><rect x="${w*.4}" y="${-h*.38}" width="${w*.2}" height="${h*.38}" fill="#4a2f3f"/></g>`;
- const pole=x=>`<g transform="translate(${x} 565)"><rect x="-4" y="-250" width="8" height="250" fill="#3a2f4a"/><rect x="-34" y="-240" width="68" height="6" fill="#3a2f4a"/></g>`;
- return `<svg viewBox="0 0 1600 800" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
- <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sk[2]}"/><stop offset=".55" stop-color="${sk[1]}"/><stop offset="1" stop-color="${sk[0]}"/></linearGradient></defs>
- <rect width="1600" height="800" fill="url(#sky)"/>
- <circle cx="1230" cy="250" r="74" fill="#fff1b8" opacity=".92"/>
- <g class="cloud" opacity=".85"><ellipse cx="200" cy="150" rx="90" ry="26" fill="#fff"/><ellipse cx="260" cy="130" rx="60" ry="24" fill="#fff"/></g>
- <g class="cloud" style="animation-duration:130s;animation-delay:-50s" opacity=".7"><ellipse cx="200" cy="230" rx="110" ry="28" fill="#fff"/><ellipse cx="270" cy="212" rx="70" ry="24" fill="#fff"/></g>
- <g class="mt"><path d="M-80 520 L160 300 L330 430 L520 250 L720 440 L900 330 L1120 450 L1360 280 L1700 480 L1700 620 L-80 620Z" fill="#4a3b86" opacity=".75"/>
- <path d="M-80 560 L200 400 L420 500 L640 380 L880 520 L1100 410 L1400 520 L1700 430 L1700 640 L-80 640Z" fill="#2f2a66"/></g>
- ${house(60,170,120,'#ffd9a0','#c8553d')}${house(300,150,100,'#ffb3a7','#7a3a8a')}${tree(500,1)}${house(620,190,140,'#b8e6d8','#d0623b')}${house(930,160,110,'#ffe08a','#9a4a3a')}${tree(1180,1.1)}${house(1300,180,130,'#d9c9ff','#c8553d')}${tree(1530,.9)}
- ${pole(140)}${pole(760)}${pole(1400)}
- <path d="M140 325 Q450 365 760 325 Q1080 365 1400 325" stroke="#2b2438" stroke-width="2" fill="none"/>
- <path d="M140 335 Q450 380 760 335 Q1080 380 1400 335" stroke="#2b2438" stroke-width="2" fill="none"/>
- <rect y="560" width="1600" height="240" fill="#2c2a40"/>
- <rect y="556" width="1600" height="40" fill="#e9d8b4"/><rect y="592" width="1600" height="8" fill="#b79f73"/>
- <g transform="translate(1005 470)"><rect x="-3" y="0" width="6" height="90" fill="#3a2f4a"/><rect x="-62" y="-34" width="124" height="38" rx="6" fill="#ffb703" stroke="#1d1b4b" stroke-width="3"/><text x="0" y="-9" text-anchor="middle" font-size="15" font-weight="800" fill="#1d1b4b">TROTOAR HABIS</text></g>
- <g><rect x="930" y="556" width="150" height="44" fill="#2c2a40"/><rect x="930" y="592" width="150" height="8" fill="#171528"/><path d="M940 600 L1070 600" stroke="#ffb703" stroke-width="5" stroke-dasharray="14 10" class="dash"/>
- <path d="M930 556 l-12 -12 M1080 556 l12 -12" stroke="#ffb703" stroke-width="5"/></g>
- <path d="M0 690 H1600" stroke="#fff4e0" stroke-width="6" stroke-dasharray="46 40" class="dash" opacity=".9"/>
- <g class="car1"><g transform="translate(0 640)"><rect x="0" y="-70" width="210" height="64" rx="14" fill="#2ec4b6"/><rect x="20" y="-100" width="130" height="38" rx="10" fill="#2ec4b6"/><rect x="30" y="-94" width="34" height="26" rx="4" fill="#d8f4ff"/><rect x="72" y="-94" width="34" height="26" rx="4" fill="#d8f4ff"/><rect x="114" y="-94" width="28" height="26" rx="4" fill="#d8f4ff"/><rect x="0" y="-40" width="210" height="8" fill="#ffb703"/><circle cx="48" cy="-4" r="17" fill="#111"/><circle cx="162" cy="-4" r="17" fill="#111"/><text x="152" y="-48" font-size="13" font-weight="700" fill="#1d1b4b">ANGKOT</text></g></g>
- <g class="car2"><g transform="translate(0 735)"><rect x="0" y="-70" width="190" height="60" rx="14" fill="#ff7aa2"/><rect x="24" y="-98" width="110" height="36" rx="10" fill="#ff7aa2"/><rect x="34" y="-92" width="38" height="24" rx="4" fill="#d8f4ff"/><rect x="80" y="-92" width="44" height="24" rx="4" fill="#d8f4ff"/><circle cx="44" cy="-6" r="16" fill="#111"/><circle cx="148" cy="-6" r="16" fill="#111"/></g></g>
- <g class="mot"><g transform="translate(0 668)"><circle cx="12" cy="0" r="16" fill="#111"/><circle cx="80" cy="0" r="16" fill="#111"/><path d="M12 0 L40 -30 L64 -30 L80 0 M40 -30 L34 -52" stroke="#e8472f" stroke-width="8" fill="none" stroke-linecap="round"/><circle cx="50" cy="-66" r="9" fill="#f2b38a"/><rect x="38" y="-58" width="24" height="30" rx="8" fill="#1d1b4b"/></g></g>
- <g><g transform="translate(560 590)"><circle cx="12" cy="0" r="14" fill="#111"/><circle cx="72" cy="0" r="14" fill="#111"/><path d="M12 0 L38 -26 L58 -26 L72 0 M38 -26 L33 -46" stroke="#5b3fd0" stroke-width="7" fill="none" stroke-linecap="round"/></g></g>
- ${person(0,572,1.35,'#ff7aa2','w1')}${person(0,572,1.25,'#ffb703','w2')}${person(0,576,1.4,'#2ec4b6','w3')}${person(0,616,1.3,'#5b3fd0','w4',true)}
- </svg>`;
+ const hx=HX(),mob=innerWidth<=1000,D=16;
+ const SK={pagi:['#ffd29a','#ff8fa3','#7b5aa6'],putus:['#fff0c2','#ffd29a','#ffb199'],ojek:['#ffe3a8','#ffb199','#b36ac2'],akhir:['#bfe9ff','#ffe9b8','#ffd29a']}[v];
+ const gs=1180,ge=1500,hero=v==='putus';
+ const f1=((gs-hx)/1600+1)%1,f2=((ge-hx)/1600+1)%1;
+ const ky=hero?`@keyframes hy{0%,${(f1*100-3).toFixed(1)}%{transform:translateY(0)}${(f1*100+1).toFixed(1)}%,${(f2*100).toFixed(1)}%{transform:translateY(46px)}${(f2*100+4).toFixed(1)}%,100%{transform:translateY(0)}}`:'';
+ /* lapisan jauh */
+ const mount=`<path d="M0 520 L160 300 L330 430 L520 250 L720 440 L900 330 L1120 450 L1360 290 L1600 520 L1600 640 L0 640Z" fill="#4a3b86" opacity=".7"/><path d="M0 560 L200 410 L420 505 L640 385 L880 520 L1100 415 L1400 525 L1600 560 L1600 650 L0 650Z" fill="#2f2a66"/>`;
+ const midcity=`${house(40,150,100,'#e9c6a2','#9c4a3a')}${ruko(240,130,170,'#cdb4ff','#e8472f')}${house(420,170,120,'#b8e6d8','#c8553d')}${ruko(640,120,210,'#ffd08a','#2ec4b6')}${tree(840,.9,'#1f8a5b','#2fa56e')}${house(940,150,110,'#ffb3a7','#7a3a8a')}${ruko(1140,140,150,'#d9e6c9','#ff7aa2')}${house(1340,170,130,'#d9c9ff','#c8553d')}${tree(1560,.8,'#188250','#2fa56e')}`;
+ const viad=`<rect x="0" y="330" width="1600" height="12" fill="#b9b3d6"/><rect x="0" y="342" width="1600" height="6" fill="#8b84b8"/>${[0,200,400,600,800,1000,1200,1400].map(x=>`<rect x="${x+90}" y="348" width="22" height="215" fill="#a49ec9"/>`).join('')}`;
+ const shopRow=ruko(20,200,150,'#fff0d0','#e8472f')+tree(290,1,'#1f8a5b','#2fa56e')+ruko(440,230,190,'#ffd6e0','#5b3fd0')+house(740,180,130,'#ffe08a','#9a4a3a')+tree(980,1.05,'#188250','#2fa56e')+ruko(1060,210,170,'#cfeeea','#d63a24')+pole(1290)+house(1330,200,120,'#ffd9a0','#7a3a8a')+pole(40)+pole(820);
+ /* trotoar dan jalan */
+ let ground='';
+ const seams=Array.from({length:20},(_,i)=>`<path d="M${i*80} 560 v40" stroke="#c9b68a" stroke-width="2"/>`).join('');
+ const roadDash=`<path d="M0 725 H1600" stroke="#fff4e0" stroke-width="6" stroke-dasharray="48 32"/>`;
+ if(hero){
+  ground=`<rect x="-3" y="560" width="1606" height="44" fill="#e9d8b4"/>${seams}<rect x="-3" y="604" width="1606" height="10" fill="#b79f73"/>
+  <rect x="${gs}" y="556" width="${ge-gs}" height="64" fill="#6b5a3a"/><rect x="${gs}" y="590" width="${ge-gs}" height="26" fill="#3d3a4a"/><path d="M${gs} 596 H${ge}" stroke="#2a8f9e" stroke-width="5" stroke-dasharray="14 8"/>
+  <path d="M${gs-14} 560 l14 -4 v44 h-18z M${ge} 556 l18 4 v44 h-18z" fill="#cdbb90"/>
+  <g transform="translate(${gs-40} 470)"><rect x="-3" y="0" width="6" height="92" fill="#3a2f4a"/><rect x="-62" y="-34" width="124" height="38" rx="6" fill="#ffb703" stroke="#1d1b4b" stroke-width="3"/><text x="0" y="-9" text-anchor="middle" font-size="14.5" font-weight="800" fill="#1d1b4b">TROTOAR HABIS</text></g>
+  ${[1230,1320,1410].map((x,i)=>motor(x,596,.9,['#e8472f','#2ec4b6','#5b3fd0'][i],null,false)).join('')}`;
+ } else ground=`<rect x="-3" y="560" width="1606" height="44" fill="#e9d8b4"/>${seams}<rect x="-3" y="604" width="1606" height="10" fill="#b79f73"/>`;
+ ground+=`<rect x="-3" y="614" width="1606" height="190" fill="#2c2a40"/>${roadDash}`;
+ const baseLayers=(spd)=>`<g class="L" style="animation-duration:${spd*3.2}s">${tile(mount)}</g>
+  <g class="L" style="animation-duration:${spd*1.7}s">${tile(midcity)}</g>
+  <g class="L" style="animation-duration:${spd*1.3}s">${tile(viad)}</g>${whoosh()}
+  <g class="L" style="animation-duration:${spd}s">${tile(shopRow)}</g>`;
+ let inner='';
+ const sky=`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${SK[2]}"/><stop offset=".55" stop-color="${SK[1]}"/><stop offset="1" stop-color="${SK[0]}"/></linearGradient></defs><rect width="1600" height="800" fill="url(#sky)"/><circle cx="1230" cy="${v==='putus'?210:250}" r="${v==='putus'?96:74}" fill="#fff1b8" opacity=".92"/>
+  <g class="cloud" opacity=".85"><ellipse cx="200" cy="150" rx="90" ry="26" fill="#fff"/><ellipse cx="260" cy="130" rx="60" ry="24" fill="#fff"/></g><g class="cloud" style="animation-duration:150s;animation-delay:-60s" opacity=".7"><ellipse cx="200" cy="230" rx="110" ry="28" fill="#fff"/><ellipse cx="270" cy="212" rx="70" ry="24" fill="#fff"/></g>`;
+ const hero1=human({x:hx,y:hero?590:592,s:1.32,shirt:'#2ec4b6',pack:'#e8472f',hair:'#2a1d1d',pants:'#2b2a4c',hijab:'#ffb703',dur:1.05});
+ const folks=v==='pagi'?human({x:hx+420,y:588,s:1.2,shirt:'#ff7aa2',hair:'#2a1d1d',dur:1.1,flip:true,pants:'#3a3866'}).replace('<g transform','<g class="drl" style="animation-duration:20s" transform'):'';
+ if(v==='akhir'){
+  const crowd=[[300,'#2ec4b6','#2a1d1d',1.25,'#ffb703'],[420,'#ffb703','#4a2f3f',1,''],[560,'#5b3fd0','#2a1d1d',1.15,'#ff7aa2']].map((p,i)=>`<g style="animation:walkin ${12+i*1.5}s linear infinite ${i*-2.6}s">${human({x:p[0],y:592,s:1.22,shirt:p[1],hair:p[2],dur:1.05,off:i*.2,hijab:p[4]||null,pack:i===0?'#e8472f':null})}</g>`).join('');
+  inner=`${sky}<g opacity=".9">${tile(mount)}</g><g>${tile(midcity)}</g><g>${viad}</g>${whoosh()}
+   <g>${ruko(20,200,150,'#fff0d0','#e8472f')}${tree(300,1.1,'#188250','#2fa56e')}${tree(520,1.15,'#1f8a5b','#2fa56e')}${tree(760,1.1,'#188250','#2fa56e')}${tree(940,1.05,'#1f8a5b','#2fa56e')}</g>
+   <g transform="translate(1130 560)"><rect x="0" y="-250" width="420" height="250" fill="#e8e2f7" stroke="#1d1b4b" stroke-width="4"/><rect x="-14" y="-268" width="448" height="26" fill="#5b3fd0"/><text x="210" y="-248" text-anchor="middle" font-size="19" font-weight="800" fill="#fff4e0">STASIUN PADALARANG</text><rect x="150" y="-130" width="120" height="130" fill="#2a3a63"/><rect x="170" y="-110" width="35" height="110" fill="#cfeeff"/><rect x="215" y="-110" width="35" height="110" fill="#cfeeff"/>${[30,300].map(x=>`<rect x="${x}" y="-210" width="80" height="60" fill="#cfeeff" stroke="#1d1b4b" stroke-width="3"/>`).join('')}</g>
+   <rect x="-3" y="560" width="1606" height="44" fill="#e9d8b4"/><rect x="-3" y="604" width="1606" height="10" fill="#b79f73"/><rect x="-3" y="614" width="1606" height="190" fill="#2c2a40"/>${roadDash}
+   <ellipse cx="520" cy="598" rx="120" ry="10" fill="#000" opacity=".12"/><ellipse cx="760" cy="598" rx="110" ry="10" fill="#000" opacity=".12"/>
+   ${crowd}<g class="drv" style="animation-duration:12s">${angkot(0,780,'#2ec4b6','#ffb703')}</g>`;
+ } else if(v==='ojek'){
+  inner=`${sky}${baseLayers(7)}<g class="L" style="animation-duration:7s">${tile(ground)}</g>
+   ${[360,640].map((x,i)=>human({x:x,y:592,s:1.15,shirt:['#ffb703','#5b3fd0'][i],still:true,dur:9999,hair:'#2a1d1d'})).join('')}
+   <g class="drl" style="animation-duration:9s">${mobil(0,700,'#ff7aa2',200)}</g><g class="drv" style="animation-duration:8s">${angkot(0,790,'#e8472f','#ffb703')}</g>
+   <g><animateTransform attributeName="transform" type="translate" values="0 0;0 -3;0 0" dur=".5s" repeatCount="indefinite"/>${motor(hx-60,712,1.5,'#2ec4b6','#2c8c4e',false,{shirt:'#2ec4b6',pack:'#e8472f'})}</g>
+`;
+ } else {
+  inner=`${sky}${baseLayers(D*.55)}<g class="L" style="animation-duration:${D}s">${tile(ground)}</g>
+   ${folks}
+   <g ${hero?'style="animation:hy '+D+'s linear infinite"':''}>${hero1}</g>
+   <g class="drl" style="animation-duration:${hero?6.5:10}s">${mobil(0,688,'#5b3fd0',190)}</g>
+   <g class="drv" style="animation-duration:${hero?5:9}s;animation-delay:-2s">${angkot(0,784,'#2ec4b6','#ffb703')}</g>
+   <g class="drv" style="animation-duration:${hero?3.4:5.5}s;animation-delay:-1s">${motor(0,742,1.15,'#e8472f','#1d1b4b',false)}</g>
+   ${hero?`<g class="drl" style="animation-duration:4.2s;animation-delay:-3s">${motor(0,690,1.1,'#2ec4b6','#7a3a8a',true)}</g>`:''}`;
+  inner=inner.replace('<g class="L" style="animation-duration:'+(D*.55*3.2).toFixed(1)+'s">',`<g class="L" style="animation-duration:${D*3}s">`);
+ }
+ const vb=mob?`${hx-300} 360 600 330`:'0 0 1600 800';
+ return `<svg viewBox="${vb}" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><style>@keyframes walkin{0%{transform:translateX(0);opacity:0}8%{opacity:1}80%{opacity:1}100%{transform:translateX(780px);opacity:0}}${ky}</style>${inner}</svg>`;
 }
 
 /* ============ data ============ */
@@ -233,86 +314,116 @@ const NEWS=[
  {tg:'Bandung Barat',cl:'kbb',t:'Penumpang Whoosh yang menuju pusat kota Bandung bertransit di Stasiun Padalarang, lalu naik KA Feeder.',s:'Tempo.co, Oktober 2023',u:'https://en.tempo.co/read/1779851/whoosh-feeder-train-in-padalarang-starts-operation'}
 ];
 const IMG_CRED='© kontributor Mapillary, CC BY-SA 4.0';
-let SC={}; /* skor tebakan */
+let SC={};
 const GAMES={
- g1:{q:'Dari seluruh jaringan jalan di tiga kecamatan ini, berapa persen yang tercatat di OpenStreetMap sebagai jalur pejalan (footway, path, pedestrian, steps)?',o:['Sekitar 25%','Sekitar 10%','Sekitar 4,6%','Kurang dari 1%'],c:2,
-  e:'<b class="big">4,6%</b>54,7 dari 1.192 km jaringan. Perlu hati-hati: angka ini berarti trotoar belum banyak <i>dipetakan</i>, belum tentu tidak ada. Peta di belakang menunjukkan sebarannya per sel.'},
- g2:{q:'Dari 2.031 sel heksagon, berapa yang dapat dicapai dalam 15 menit jalan kaki di medan datar dari titik layanan?',o:['Sekitar 1.500 sel (74%)','Sekitar 1.000 sel (49%)','Sekitar 455 sel (22%)','Sekitar 100 sel (5%)'],c:2,
+ g1:{q:'Dari seluruh jaringan jalan di tiga kecamatan ini, berapa persen yang tercatat di OpenStreetMap sebagai jalur khusus pejalan (footway, path, pedestrian, steps)?',o:['Sekitar 25%','Sekitar 10%','Sekitar 4,6%','Kurang dari 1%'],c:2,
+  e:'<b class="big">4,6%</b>54,7 dari 1.192 km jaringan jalan. Hati-hati menafsirkan: ini berarti jalur pejalan belum banyak <i>dipetakan</i>, belum tentu tidak ada.'},
+ g2:{q:'Wilayah ini kami bagi menjadi 2.031 sel heksagon. Berapa yang dapat dicapai dalam 15 menit jalan kaki di medan datar dari titik layanan?',o:['Sekitar 1.500 sel (74%)','Sekitar 1.000 sel (49%)','Sekitar 455 sel (22%)','Sekitar 100 sel (5%)'],c:2,
   e:'<b class="big">455 sel (22%)</b>Begitu lereng dihitung, angkanya turun menjadi <b>343 sel (17%)</b>, sekitar 25% lebih sedikit. Tanjakan memangkas jangkauan nyata.'},
- g3:{q:'Mapillary menyediakan foto jalan. Berapa persen panjang jalan lokal (residential, service, dan sejenisnya) yang tidak punya satu foto pun?',o:['Sekitar 30%','Sekitar 50%','Sekitar 74%','Sekitar 90%'],c:2,
-  e:'<b class="big">74%</b>Foto tertumpuk di jalan arteri. Di jalan lokal hanya 12% panjangnya yang tercakup ≥80%. Karena itu foto kami perlakukan sebagai sampel validasi, bukan ukuran yang merata.'},
- g4:{q:'Model AI menilai 57% sampai 64% foto jalan punya "trotoar". Menurutmu, berapa persen foto jalan lokal yang menunjukkan trotoar sungguhan?',o:['Sekitar 80%','Sekitar 57%','Sekitar 35%','Kurang dari 20%'],c:3,
-  e:'<b class="big">&lt; 20%</b>Penilaian visual awal terhadap 30 foto: bahu jalan, teras toko, bahkan peron stasiun terbaca "sidewalk" oleh model. Verifikasi manual 242 foto oleh tim menyusul, jadi angka ini sementara.',bad:false},
- g5:{q:'Jalan jenis apa yang rata-rata paling sedikit vegetasinya (GVI terendah) di fotomu?',o:['Jalan raya utama (trunk)','Jalan permukiman (residential)','Jalan sekunder (secondary)','Jalur pejalan (footway)'],c:0,
-  e:'<b class="big">0,150</b>Jalan raya utama paling gersang. Jalan permukiman justru 0,334 dan jalan sekunder 0,407. Pohon peneduh ada di tempat yang sering tidak kita duga.'}
+ g3:{q:'Mapillary menyediakan foto jalan. Berapa persen panjang jalan lokal (permukiman, service, dan sejenisnya) yang tidak punya satu foto pun?',o:['Sekitar 30%','Sekitar 50%','Sekitar 74%','Sekitar 90%'],c:2,
+  e:'<b class="big">74%</b>Foto menumpuk di jalan besar. Di jalan lokal hanya 12% panjangnya yang tercakup ≥80%. Jadi foto kami pakai sebagai sampel pemeriksaan, bukan ukuran yang merata.'},
+ g4:{q:'Model AI menilai 57% sampai 64% foto jalan punya "trotoar". Menurutmu, berapa persen yang menunjukkan trotoar sungguhan?',o:['Sekitar 80%','Sekitar 57%','Sekitar 35%','Kurang dari 20%'],c:3,
+  e:'<b class="big">&lt; 20%</b>Penilaian visual awal terhadap 30 foto: bahu jalan, teras toko, bahkan peron stasiun terbaca "sidewalk" oleh model. Verifikasi manual 242 foto oleh tim menyusul, jadi angka ini sementara.'},
+ g5:{q:'Jalan jenis apa yang rata-rata paling sedikit vegetasinya (GVI terendah)?',o:['Jalan raya utama (trunk)','Jalan permukiman (residential)','Jalan sekunder (secondary)','Jalur pejalan (footway)'],c:0,
+  e:'<b class="big">0,150</b>Jalan raya utama paling gersang. Jalan permukiman justru 0,334 dan jalan sekunder 0,407. Pohon peneduh ada di tempat yang sering tidak kita duga.'},
+ g6:{q:'Suhu permukaan tanah (LST) dari citra satelit. Sel yang masuk jangkauan 15 menit dari titik layanan, rata-rata lebih panas berapa dibanding sel di luarnya?',o:['Hampir sama (kurang dari 0,5 °C)','Sekitar 1 °C','Sekitar 2 °C','Sekitar 4 °C'],c:3,
+  e:'<b class="big">+3,8 °C</b>Rata-rata 36,7 °C di dalam jangkauan, 32,9 °C di luar. Wajar: yang terjangkau adalah bagian kota yang padat dan beraspal. Artinya, orang yang paling mungkin berjalan kaki adalah yang paling kepanasan.'}
 };
 
 /* ============ langkah ============ */
 const STEPS=[
- {ch:'Awal',ic:'walk',stage:'scene',scene:'dawn',title:'Seberapa jauh kita bisa berjalan kaki di Bandung Barat?',
-  html:'<p>Ikut berjalan bersama kami melewati Padalarang, Ngamprah, dan Batujajar. Di setiap perhentian ada pertanyaan, tebakan, dan peta yang menjawabnya.</p><p class="src">PL4016 Analitika dan Informatika Perkotaan · ITB · Kelompok 1</p>',next:'Mulai perjalanan'},
- {ch:'Awal',ic:'ask',stage:'scene',scene:'dusk',title:'Kalian orang Bandung. Pernah merasa jalan kaki 10 menit saja terasa melelahkan?',bubble:'Trotoarnya habis lagi? Turun ke jalan lagi?',
-  html:'<p>Trotoar tiba-tiba habis, dipakai parkir motor, atau kamu terpaksa turun ke badan jalan. Jujur saja, seberapa sering kamu mengalaminya?</p><div class="opts" id="poll"><button class="opt" data-r="a">Sering banget</button><button class="opt" data-r="b">Kadang-kadang</button><button class="opt" data-r="c">Hampir tidak pernah</button></div><div id="pollr"></div>',
+ {ch:'Prolog',ic:'walk',stage:'scene',scene:'pagi',title:'Jam 05.40, Ngamprah.',cover:true,
+  html:'<p><b>Rani</b> (tokoh rekaan, tapi ceritanya nyata untuk banyak orang) harus naik kereta dari Stasiun Padalarang. Menurut peta di ponselnya: <b>15 menit jalan kaki</b>.</p><p>Ikut berjalan bersamanya. Kami akan menunjukkan apa yang terjadi, lalu mengukurnya dengan data.</p><p class="src">PL4016 Analitika dan Informatika Perkotaan · ITB · Kelompok 1</p>',next:'Ikut jalan'},
+ {ch:'Prolog',ic:'ask',stage:'scene',scene:'putus',title:'Lima menit lancar. Lalu trotoarnya habis.',bubble:'Permisi... awas, motor!',
+  html:'<p>Trotoar berhenti begitu saja. Di depannya selokan terbuka dan deretan motor parkir. Rani turun ke badan jalan. Angkot, motor, dan mobil lewat sejengkal dari tubuhnya.</p><p><b>Kalian orang Bandung, pasti pernah merasakannya.</b></p>'},
+ {ch:'Prolog',ic:'ask',stage:'scene',scene:'ojek',title:'Di perempatan, Rani menyerah.',bubble:'Pesan ojek aja deh.',
+  html:'<p>Ia membuka aplikasi dan memesan ojek. Bukan karena malas berjalan, tapi karena jalannya tidak memberi pilihan.</p><p>Sekarang giliranmu. Jujur saja:</p><div class="opts" id="poll"><button class="opt" data-r="a">Sering banget mengalami yang seperti Rani</button><button class="opt" data-r="b">Kadang-kadang</button><button class="opt" data-r="c">Hampir tidak pernah</button></div><div id="pollr"></div>',
   setup(){
-   const R={a:'Kamu tidak sendirian. Ini bukan soal mau atau tidak mau berjalan, tapi soal apakah jalannya memungkinkan.',b:'Itu cukup untuk membuat banyak orang memilih motor untuk jarak pendek. Jalan yang memungkinkan itulah yang kami ukur.',c:'Mungkin rutemu memang ramah. Di Bandung Barat masih banyak ruas yang kondisinya belum pernah diukur, dan itu yang kami kerjakan.'};
+   const R={a:'Kamu tidak sendirian. Ini bukan soal mau atau tidak mau berjalan, tapi soal apakah jalannya memungkinkan.',b:'Itu cukup untuk membuat banyak orang memilih motor bahkan untuk jarak dekat. Kemungkinan itulah yang kami ukur.',c:'Mungkin rutemu memang ramah. Di Bandung Barat masih banyak ruas yang belum pernah diukur, dan itu yang kami kerjakan.'};
    document.querySelectorAll('#poll .opt').forEach(b=>b.onclick=()=>{document.querySelectorAll('#poll .opt').forEach(x=>x.disabled=true);b.classList.add('right');document.getElementById('pollr').innerHTML='<div class="reveal">'+R[b.dataset.r]+'</div>';window.pollDone=true;unlock();});
   },gate:true},
- {ch:'Latar',ic:'news',stage:'panel',dark:false,title:'Kenapa ini penting',
-  html:'<p>Ruang jalan kaki bukan urusan kecil. Perhatikan dua hal: apa yang terjadi di Kota Bandung, dan apa yang sedang dibangun di Bandung Barat, tempat Stasiun Whoosh Padalarang berada.</p><p class="src">Semua kartu di kanan membuka sumbernya.</p>',
+ {ch:'Latar',ic:'news',stage:'panel',dark:false,title:'Rani bukan satu-satunya',
+  html:'<p>Di tiga kecamatan ini tinggal sekitar <b>496,6 ribu orang</b>, 26% penduduk Kabupaten Bandung Barat. Kepadatannya 3.670 sampai 5.834 jiwa per km². Di sini juga ada Stasiun Whoosh Padalarang.</p><div class="tl"><b>Singkatnya:</b> banyak orang, simpul kereta baru, tapi jalan kakinya belum tentu siap.</div><p class="src">Semua kartu di kanan membuka sumbernya.</p>',
   panel(){return `<div class="pin"><h3>Berita dan data pendukung</h3><p class="sub">Kota Bandung punya masalah trotoar yang sering diberitakan. Bandung Barat sedang menyiapkan simpul transportasi baru yang bergantung pada akses jalan kaki.</p>
-   <div class="stats"><div class="stat"><b data-c="18302">0</b><span>pejalan kaki jadi korban kecelakaan lalu lintas di Indonesia, 2024 (Polri)</span></div><div class="stat"><b>1,72 juta</b><span>penduduk Kabupaten Bandung Barat, data BPS 2025</span></div><div class="stat"><b data-c="116.6" data-d="1">0</b><span>km² wilayah studi: Padalarang, Ngamprah, Batujajar</span></div></div>
-   <div class="news">${NEWS.map(n=>`<a class="ncard" target="_blank" rel="noopener" href="${n.u}"><span class="tg ${n.cl}">${n.tg}</span><b>${n.t}</b><small>${n.s}</small></a>`).join('')}</div>
-   <p class="src" style="margin-top:12px">Angka penduduk: Databoks Katadata, mengutip BPS (data per 2025).</p></div>`;}},
- {ch:'Wilayah',ic:'pin',stage:'map',mapv:'wilayah',title:'Tiga kecamatan, tiga pertanyaan',
-  html:'<p>Perjalanan kita: Padalarang, Ngamprah, dan Batujajar, sekitar 116,6 km² yang kami bagi menjadi <b>2.031 sel heksagon</b>. Tiga pertanyaan memandu analisis:</p><ul><li><b>Permintaan:</b> siapa yang paling membutuhkan jalan kaki?</li><li><b>Akses:</b> seberapa jauh layanan dapat dicapai, tersambung, dan layak?</li><li><b>Prioritas:</b> ruas mana yang paling perlu ditangani?</li></ul>'},
- {ch:'Jalur',ic:'walk',stage:'map',mapv:'wilayah',title:'Tebak dulu: berapa jalur pejalan di peta?',game:'g1',reveal:'pejalan'},
- {ch:'Jangkauan',ic:'clock',stage:'map',mapv:'wilayah',title:'Tebak lagi: seberapa jauh 15 menit itu?',game:'g2',reveal:'iso'},
+   <div class="stats"><div class="stat"><b data-c="496.6" data-d="1">0</b><span>ribu jiwa di Padalarang, Ngamprah, dan Batujajar (BPS, KBB dalam Angka 2026)</span></div><div class="stat"><b data-c="18302">0</b><span>pejalan kaki jadi korban kecelakaan lalu lintas di Indonesia, 2024 (Polri)</span></div><div class="stat"><b data-c="116.6" data-d="1">0</b><span>km² wilayah studi kami</span></div></div>
+   <div class="news">${NEWS.map(n=>`<a class="ncard" target="_blank" rel="noopener" href="${n.u}"><span class="tg ${n.cl}">${n.tg}</span><b>${n.t}</b><small>${n.s}</small></a>`).join('')}</div></div>`;}},
+ {ch:'Wilayah',ic:'pin',stage:'map',mapv:'wilayah',title:'Dari cerita ke data',
+  html:'<p>Kami membagi wilayah studi menjadi <b>2.031 sel heksagon</b>, masing-masing sekitar 6,3 hektare (setara kotak 250 × 250 m). Tiga pertanyaan memandu analisis:</p><ul><li><b>Permintaan:</b> siapa yang paling butuh berjalan kaki?</li><li><b>Akses:</b> seberapa jauh layanan terjangkau, tersambung, dan layak dilalui?</li><li><b>Prioritas:</b> ruas mana yang harus ditangani lebih dulu?</li></ul><div class="tl"><b>Singkatnya:</b> kota dipecah jadi kotak-kotak kecil agar setiap kotak bisa dinilai.</div>'},
+ {ch:'Permintaan',ic:'chart',stage:'panel',dark:false,title:'Di mana orang paling padat tinggal?',
+  html:'<p>Rani hanya satu orang. Untuk tahu siapa saja yang butuh berjalan kaki, kami memetakan <b>kepadatan penduduk</b> per sel. Makin biru, makin padat.</p><p>Pada peta SPI, <b>lingkaran biru</b> menandai area yang terjangkau dalam 15 menit jalan kaki dari titik layanan.</p><div class="tl"><b>Singkatnya:</b> sebagian besar sel biru tua (padat) ada di <b>luar</b> lingkaran. Banyak orang tinggal padat, tapi jauh dari jangkauan. Ini menunjukkan celah akses.</div><p class="src">Temuan awal. Persentase sel padat yang berada di luar jangkauan belum dihitung.</p>',
+  panel(){return `<div class="pin"><h3>Kepadatan penduduk per sel</h3><p class="sub">Tangkapan layar dari ArcGIS Pro. Makin biru tua, makin padat. Penjelasan lengkap tentang SPI disampaikan langsung oleh anggota tim.</p>
+   <div class="two"><figure class="fig"><img src="assets/img/peta_sum.jpg" alt="Peta kepadatan grid.SUM"><figcaption><b>grid.SUM</b><br>Statistik kepadatan per sel.</figcaption></figure>
+   <figure class="fig"><img src="assets/img/peta_spi.jpg" alt="Peta SPI dengan lingkaran jangkauan"><figcaption><b>SPI + jangkauan 15 menit</b><br>Sel biru = padat. Lingkaran biru = area terjangkau.</figcaption></figure></div>
+   <div class="slot" style="margin-top:16px"><b>Cara membaca</b><br>Titik statistik heksagon menunjukkan kepadatan penduduk di Kabupaten Bandung Barat. Area paling biru berkepadatan tinggi. Sebagian besar permukiman padat berada di luar lingkaran biru, yang berarti ada celah aksesibilitas.</div></div>`;}},
+ {ch:'Jalur',ic:'walk',stage:'map',mapv:'wilayah',title:'Tebak dulu: berapa jalur pejalan di peta?',game:'g1',reveal:'pejalan',tl:'Jalur khusus pejalan di data sangat sedikit. Entah memang jarang, entah belum dipetakan.'},
+ {ch:'Jangkauan',ic:'clock',stage:'map',mapv:'wilayah',title:'Tebak lagi: seberapa jauh 15 menit itu?',game:'g2',reveal:'iso',tl:'Hanya seperlima wilayah yang bisa dicapai dalam 15 menit, dan tanjakan memperkecilnya.'},
  {ch:'Jaringan',ic:'broken',stage:'map',mapv:'putus',title:'Jalan ada, tapi tersambung?',
-  html:'<p>Kami mengubah jaringan jalan menjadi graf, lalu mencari bagian yang terpisah. Di dalam wilayah ada <b>17 komponen</b> terputus (±0,9 km) dan <b>33 kandidat missing link</b>, celah 3 sampai 30 meter yang jika disambung langsung menyatukan jalur.</p><div class="chips" id="cp"><button class="chip on" data-k="ml">Missing link (merah)</button><button class="chip on" data-k="kt">Komponen terputus (ungu)</button><button class="chip" data-k="edge">Tampilkan yang di batas</button></div><div class="reveal bad"><b>Koreksi jujur.</b> 74 kandidat lain dan 69 komponen lain menempel di batas wilayah. Data OSM kami terpotong di batas, jadi itu belum tentu keterputusan nyata.</div><p class="src">Kandidat dari data OSM, belum diverifikasi lapangan. Tersambung di graf belum berarti ada trotoar.</p>',
+  html:'<p>Kami mengubah jaringan jalan menjadi graf, lalu mencari bagian yang terpisah. Di dalam wilayah ada <b>17 potongan jaringan</b> yang terputus (±0,9 km) dan <b>33 kandidat missing link</b>, celah 3 sampai 30 meter yang jika disambung langsung menyatukan jalur.</p><div class="chips" id="cp"><button class="chip on" data-k="ml">Missing link (merah)</button><button class="chip on" data-k="kt">Potongan terputus (ungu)</button><button class="chip" data-k="edge">Tampilkan yang di batas</button></div><div class="reveal bad"><b>Koreksi jujur.</b> 74 kandidat lain dan 69 potongan lain menempel di batas wilayah. Data OSM kami terpotong di batas, jadi itu belum tentu keterputusan nyata.</div><div class="tl"><b>Singkatnya:</b> beberapa celah kecil bisa diperbaiki murah. Tapi ini kandidat dari data, belum dicek lapangan.</div>',
   setup(){document.querySelectorAll('#cp .chip').forEach(c=>c.onclick=()=>{c.classList.toggle('on');const on=c.classList.contains('on');if(c.dataset.k==='edge')M.edge(on);else M.toggle(c.dataset.k,on);});}},
- {ch:'Mata kamera',ic:'cam',stage:'map',mapv:'wilayah',title:'Tebak: seberapa banyak jalan yang terfoto?',game:'g3',reveal:'foto'},
+ {ch:'Mata kamera',ic:'cam',stage:'map',mapv:'wilayah',title:'Tebak: seberapa banyak jalan yang terfoto?',game:'g3',reveal:'foto',tl:'Foto jalan menumpuk di jalan besar, jadi tidak bisa mewakili gang tempat Rani tinggal.'},
  {ch:'Di jalan',ic:'eye',stage:'panel',dark:true,title:'Apa yang terlihat dari jalan?',
-  html:'<p>Dari 96.950 foto, kami menyegmentasi 546 foto jalan non-tol dengan model SegFormer. Setiap piksel diberi label, lalu proporsi piksel <b>vegetasi</b> menjadi <b>Green View Index (GVI)</b>.</p><p>Geser tombol di kanan: dari foto asli ke apa yang "dilihat" model. Perhatikan oranye. Itu yang model sebut sidewalk.</p>',
+  html:'<p>Dari 96.950 foto, kami menyegmentasi 546 foto jalan non-tol dengan model AI (SegFormer). Setiap piksel diberi label, lalu proporsi piksel <b>vegetasi</b> menjadi <b>Green View Index (GVI)</b>.</p><p>Geser tombol di kanan: dari foto asli ke apa yang "dilihat" model. Perhatikan oranye. Itu yang model sebut <i>sidewalk</i>.</p>',
   panel(){return `<div class="pin"><h3>Foto jalan di Bandung Barat, dibaca oleh model</h3><p class="sub">Delapan contoh foto dasbor dari Mapillary di wilayah studi.</p>
    <div class="togg" id="tg"><button class="on" data-m="f">Foto asli</button><button data-m="s">Segmentasi</button></div>
    <div class="legend2"><span><i style="background:#1f9d1f"></i>vegetasi</span><span><i style="background:#e6dc3c"></i>rumput dan tanah</span><span><i style="background:#ff7800"></i>"sidewalk" menurut model</span></div>
    <div class="gal" id="gal">${[1,2,3,4,5,6,7,8].map(i=>`<div class="ph"><img src="assets/img/p${i}_foto.jpg" alt="Foto jalan ${i}" loading="lazy"><img class="seg" src="assets/img/p${i}_seg.jpg" alt="Segmentasi foto ${i}" loading="lazy"></div>`).join('')}</div>
    <p class="src" style="color:#cfc8ff;margin-top:10px">Foto: ${IMG_CRED}. Hasil segmentasi merupakan olahan foto yang sama dan mengikuti lisensi yang sama.</p></div>`;},
   setup(){document.querySelectorAll('#tg button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#tg button').forEach(x=>x.classList.toggle('on',x===b));document.getElementById('gal').classList.toggle('seg',b.dataset.m==='s');});}},
- {ch:'Di jalan',ic:'eye',stage:'panel',dark:true,keep:true,title:'Tebak: benarkah ada trotoar?',game:'g4'},
+ {ch:'Di jalan',ic:'eye',stage:'panel',dark:true,keep:true,title:'Tebak: benarkah ada trotoar?',game:'g4',tl:'AI mudah tertipu. Karena itu hasil model harus dicek mata manusia.'},
  {ch:'Hijau',ic:'leaf',stage:'map',mapv:'gvi',title:'Seberapa hijau jalan kita?',
-  html:'<p>Setiap titik adalah satu foto. Jalan arteri rata-rata GVI <b>0,201</b>, jalan lokal yang tercakup foto <b>0,269</b>, terbobot panjang jaringan <b>0,265</b>.</p><p class="src">Hanya 167 dari 2.031 sel yang punya foto, jadi GVI kami pakai sebagai atribut ruas dan bahan validasi, bukan komponen indeks grid.</p>',game:'g5',gameAfter:true},
- {ch:'Indeks',ic:'chart',stage:'panel',dark:false,title:'Semuanya digabung menjadi indeks',
-  html:'<p>Peta di kanan adalah hasil sementara tim: kepadatan per sel (grid.SUM) dan <b>SPI</b> per sel. Definisi dan perhitungan SPI dijelaskan langsung oleh anggota tim yang menyusunnya.</p>',
-  panel(){return `<div class="pin"><h3>Hasil sementara per sel</h3><p class="sub">Tangkapan layar dari ArcGIS Pro, seluruh sel heksagon di tiga kecamatan.</p>
-   <div class="two"><figure class="fig"><img src="assets/img/peta_sum.jpg" alt="Peta grid.SUM"><figcaption><b>grid.SUM</b><br>Statistik per sel (kepadatan), hasil sementara tim.</figcaption></figure>
-   <figure class="fig"><img src="assets/img/peta_spi.jpg" alt="Peta SPI"><figcaption><b>SPI</b><br>Nilai SPI per sel, hasil sementara tim.</figcaption></figure></div>
-   <div class="slot" style="margin-top:16px"><b>Penjelasan SPI</b><br>Diisi dan dijelaskan oleh anggota tim: apa kepanjangan SPI, variabel yang masuk, rumus, dan cara membaca warna pada peta.</div></div>`;}},
- {ch:'Indeks',ic:'scale',stage:'panel',dark:false,title:'Bobot dan batas kelas (MCDA)',
-  html:'<p>Agar prioritas ruas 100 m dapat dihitung ulang oleh siapa saja, bobot dan batas kelas dicatat secara eksplisit. Penjelasan angka-angkanya disampaikan oleh anggota tim.</p>',
-  panel(){return `<div class="pin"><h3>Parameter MCDA</h3><p class="sub">Tabel ini dilengkapi tim analisis.</p>
-   <table class="t"><tr><th>Komponen</th><th>Variabel</th><th>Arah</th><th>Bobot</th><th>Dasar penentuan</th></tr>${[1,2,3,4,5].map(()=>'<tr><td></td><td></td><td></td><td></td><td></td></tr>').join('')}</table>
-   <h3 style="font-size:22px;margin-top:22px">Batas kelas</h3>
-   <table class="t"><tr><th>Kelas</th><th>Rentang nilai</th><th>Metode batas</th><th>Alasan</th></tr>${[1,2,3,4,5].map(()=>'<tr><td></td><td></td><td></td><td></td></tr>').join('')}</table>
-   <div class="slot" style="margin-top:16px">Template lengkap ada di <code>02_Process/MCDA_parameter_TEMPLATE.md</code> pada repositori.</div></div>`;}},
- {ch:'Akhir',ic:'flag',stage:'panel',dark:true,final:true,title:'Akhir perjalanan',
-  html:'<p>Terima kasih sudah ikut berjalan. Ringkasnya, data bisa membantu kita menilai akses jalan kaki, tapi data yang ada juga memperlihatkan di mana pengetahuan kita masih bolong.</p>',
+  html:'<p>Setiap titik adalah satu foto. Jalan besar rata-rata GVI <b>0,201</b>, jalan lokal <b>0,269</b>, terbobot panjang jaringan <b>0,265</b>.</p><p class="src">Hanya 167 dari 2.031 sel yang punya foto, jadi GVI dipakai sebagai atribut ruas dan bahan validasi, bukan komponen indeks grid.</p>',game:'g5',gameAfter:true,tl:'Teduh atau tidaknya jalan tidak bisa ditebak dari jenis jalannya saja.'},
+ {ch:'Panas',ic:'sun',stage:'map',mapv:'wilayah',title:'Dan seberapa panas?',game:'g6',reveal:'lst',gameAfter:true,
+  tl:'Bagian yang bisa dijangkau paling mungkin berjalan kaki adalah bagian yang paling panas. Peneduh bukan hiasan.'},
+ {ch:'Indeks',ic:'scale',stage:'panel',dark:false,title:'Semua digabung menjadi satu indeks',
+  html:'<p>Empat hal kami gabungkan: kepadatan (D), keterjangkauan (P), konektivitas (K), dan kualitas jalur (Q). Semuanya diubah ke skala 0 sampai 1, di mana <b>1 = defisit paling berat</b>.</p><p>Coba sendiri di kanan: geser nilainya dan lihat indeksnya berubah.</p><div class="tl"><b>Singkatnya:</b> makin tinggi skor, makin besar kebutuhan orang dan makin kurang aksesnya. Itu yang diprioritaskan.</div><p class="src">Bobot awal diusulkan sama rata dan diuji dengan tiga skenario. Hasil final indeks sedang difinalisasi tim.</p>',
+  panel(){return `<div class="pin"><h3>Indeks Defisit Aksesibilitas (IDA)</h3><p class="sub">Metode: Spatial Multi-Criteria Decision Analysis (SMCDA) dengan Weighted Linear Combination. Nilai dinormalisasi min-max.</p>
+   <div class="formula">AD = (P + K + Q) ÷ 3<br>IDA = 0,5 × D + 0,5 × AD</div>
+   <div class="wbar" id="wb"><div style="flex:50;background:#5b3fd0">Kepadatan (D) 50%</div><div style="flex:16.67;background:#e8472f">P</div><div style="flex:16.67;background:#d98300">K</div><div style="flex:16.67;background:#0a8f84">Q</div></div>
+   <div class="chips" id="sk"><button class="chip on" data-d="50">Skenario A: 50 / 50</button><button class="chip" data-d="60">B: demand dominan 60 / 40</button><button class="chip" data-d="40">C: akses dominan 40 / 60</button></div>
+   <div class="indi"><div><b>D Kepadatan</b>WorldPop dan GHSL, dikalibrasi ke data BPS</div><div><b>P Keterjangkauan</b>Isochrone 15 menit, 4,5 km/jam, ke stasiun, halte, pasar, sekolah, puskesmas</div><div><b>K Konektivitas</b>Kepadatan persimpangan dan detour index</div><div><b>Q Kualitas jalur</b>Rasio jalan bertrotoar, audit foto Mapillary, LST, NDVI</div></div>
+   <h3 style="font-size:20px;margin:16px 0 6px">Coba hitung satu sel</h3>
+   <div class="calc"><div class="chips" id="pr"><button class="chip" data-v="90,90,70,80">Padat, akses buruk</button><button class="chip" data-v="90,10,20,20">Padat, akses baik</button><button class="chip" data-v="10,90,70,80">Jarang, akses buruk</button></div>
+   ${[['D','Kepadatan (D)'],['P','Keterjangkauan (P)'],['K','Konektivitas (K)'],['Q','Kualitas (Q)']].map(x=>`<div class="row"><span>${x[1]}</span><input type="range" min="0" max="100" value="50" id="s${x[0]}"><span id="v${x[0]}">0,50</span></div>`).join('')}
+   <div class="out"><b id="ida">0,50</b><div class="meter"><i id="mk" style="left:50%"></i></div></div>
+   <p class="src" style="margin-top:8px">Catatan metode: karena dijumlahkan, kepadatan tinggi bisa menutupi akses yang sudah baik. Itu sebabnya uji sensitivitas dan pemeriksaan lapangan diperlukan.</p></div>
+   <h3 style="font-size:20px;margin:16px 0 6px">Kelas prioritas dan ruas 100 m</h3>
+   <p class="sub" style="margin-bottom:6px">Skor IDA dibagi tiga kelas (rendah, sedang, tinggi) dengan <b>Natural Breaks (Jenks)</b>. Angka batasnya ditetapkan setelah seluruh sel dihitung. Sel prioritas tinggi menyaring jalan, dipotong menjadi ruas 100 m, lalu diperingkat menjadi daftar <b>5 sampai 10 ruas prioritas</b>.</p></div>`;},
+  setup(){
+   const f=n=>(n/100).toFixed(2).replace('.',',');
+   const upd=()=>{const g=k=>+document.getElementById('s'+k).value;['D','P','K','Q'].forEach(k=>document.getElementById('v'+k).textContent=f(g(k)));
+    const ad=(g('P')+g('K')+g('Q'))/3,ida=(.5*g('D')+.5*ad);document.getElementById('ida').textContent=f(ida);document.getElementById('mk').style.left=Math.min(97,ida)+'%';};
+   ['D','P','K','Q'].forEach(k=>document.getElementById('s'+k).oninput=upd);
+   document.querySelectorAll('#pr .chip').forEach(b=>b.onclick=()=>{const v=b.dataset.v.split(',');['D','P','K','Q'].forEach((k,i)=>document.getElementById('s'+k).value=v[i]);upd();});
+   document.querySelectorAll('#sk .chip').forEach(b=>b.onclick=()=>{document.querySelectorAll('#sk .chip').forEach(x=>x.classList.toggle('on',x===b));const d=+b.dataset.d,a=100-d;const w=document.getElementById('wb').children;w[0].style.flex=d;w[0].textContent='Kepadatan (D) '+d+'%';[1,2,3].forEach(i=>w[i].style.flex=a/3);});
+   upd();}},
+ {ch:'Epilog',ic:'flag',stage:'scene',scene:'akhir',title:'Versi lain dari pagi Rani.',
+  html:'<p>Trotoar menerus, ada pohon peneduh, tidak ada motor parkir di jalurnya. Rani sampai di stasiun dalam 15 menit, tanpa harus berbagi jalan sempit dengan angkot dan motor.</p><p><b>Itu bukan kemewahan.</b> Itu yang kami coba ukur dan tunjukkan letaknya di peta, supaya yang diperbaiki lebih dulu adalah ruas yang paling dibutuhkan orang.</p><div class="tl"><b>Pesan kami:</b> berjalan kaki bukan soal mau atau tidak mau. Itu soal apakah kota memberi jalan.</div>'},
+ {ch:'Akhir',ic:'flag',stage:'panel',dark:true,final:true,title:'Pertanyaan untuk dibawa pulang',
+  html:'<p>Ketuk setiap pertanyaan untuk melihat apa yang data kami katakan. Jawaban akhirnya ada padamu.</p>',
   panel(){const ok=Object.values(SC).filter(Boolean).length,n=Object.keys(GAMES).length;
-   return `<div class="pin"><h3>Skor tebakanmu: ${ok} dari ${n}</h3><p class="sub">Empat temuan utama yang dapat dicek ulang di lampiran.</p>
+   return `<div class="pin"><h3>Skor tebakanmu: ${ok} dari ${n}</h3><p class="sub">Lima temuan utama, semuanya dapat dicek ulang di lampiran.</p>
    <div class="final">
    <div class="fcard">${ico('clock')}<b>22% → 17%</b>sel terjangkau 15 menit, datar lalu dengan lereng</div>
-   <div class="fcard">${ico('broken')}<b>33 + 17</b>kandidat missing link dan komponen terputus di dalam wilayah (yang di batas belum pasti)</div>
-   <div class="fcard">${ico('cam')}<b>20%</b>jalan non-tol tercakup foto, condong ke arteri</div>
-   <div class="fcard">${ico('leaf')}<b>0,265</b>GVI terbobot, trotoar nyata di foto jauh lebih sedikit dari klaim model</div></div>
-   <p style="max-width:760px">Keterbatasan: OSM belum lengkap untuk jalur pejalan, foto Mapillary tidak merata, dan missing link adalah kandidat dari data. Indeks, bobot MCDA, dan prioritas ruas 100 m sedang difinalisasi tim.</p>
-   <div class="nav" style="margin-top:16px;flex-wrap:wrap"><a class="btn" style="text-decoration:none;display:inline-block" href="laporan.html">Buka lampiran data dan metode</a><a class="btn ghost" style="text-decoration:none;display:inline-block" href="01_Data/grid_gabungan.csv">Unduh tabel grid</a><a class="btn ghost" style="text-decoration:none;display:inline-block" target="_blank" rel="noopener" href="https://github.com/neutronouts35-pixel/PL4016_2026_KBB_Kelompok1">Repositori</a></div>
-   <p class="tim">Tim: Faris Jundi Rabbani, Khaira Safina, Khansa Erlinda Yahya, Faqih Ahmad Zulfikar, Alissa Zikria. Penggunaan AI (Claude, Anthropic) dijelaskan di lampiran. Data: OpenStreetMap contributors, Mapillary (CC BY-SA), BIG/TASWIL SRGI 2013.</p></div>`;}}
+   <div class="fcard">${ico('walk')}<b>4,6%</b>jaringan jalan berupa jalur khusus pejalan di OSM</div>
+   <div class="fcard">${ico('cam')}<b>74%</b>jalan lokal tanpa satu foto pun, jadi tidak bisa dinilai dari foto</div>
+   <div class="fcard">${ico('leaf')}<b>0,265</b>GVI terbobot, dan trotoar nyata di foto jauh lebih sedikit dari klaim model</div>
+   <div class="fcard">${ico('sun')}<b>+3,8 °C</b>sel dalam jangkauan 15 menit lebih panas daripada yang di luar</div></div>
+   <div class="qs" id="qs">
+    <button class="qc">Kapan terakhir kamu berjalan kaki lebih dari 10 menit di kotamu: itu pilihan, atau keterpaksaan?<span class="an">Rani tidak punya pilihan itu pagi tadi. Data kami menghitung berapa banyak sel yang punya pilihan itu: hanya 22%.</span></button>
+    <button class="qc">Kalau stasiun kereta cepat hanya nyaman dicapai dengan kendaraan pribadi, siapa yang tertinggal?<span class="an">Mereka yang tidak punya kendaraan, lansia, anak, dan penyandang disabilitas. Rata-rata kepadatan menyembunyikan mereka, jadi laporan kami mencatatnya sebagai batas klaim.</span></button>
+    <button class="qc">Kalau hanya ada anggaran untuk satu ruas 100 meter, ruas mana yang kamu pilih, dan data apa yang kamu butuhkan untuk yakin?<span class="an">Itulah tujuan indeks ini: memilih ruas yang padat penduduknya, buruk aksesnya, dan panas. Foto dan survei lapangan menjadi pemeriksa terakhirnya.</span></button></div>
+   <p style="font-size:20px;font-weight:700;color:#ffd08a;max-width:760px;margin:16px 0 6px">Besok pagi, saat kamu keluar rumah: berapa menit yang kamu percaya bisa kamu tempuh dengan berjalan kaki?</p>
+   <p style="max-width:760px;font-size:14px;color:#cfc8ff">Keterbatasan: OSM belum lengkap untuk jalur pejalan, foto Mapillary tidak merata, LST berasal dari satu citra dan mengukur suhu permukaan (bukan suhu yang dirasakan), dan missing link adalah kandidat dari data. Hasil akhir indeks dan ruas prioritas sedang difinalisasi tim.</p>
+   <div class="nav" style="margin-top:16px;flex-wrap:wrap;border:0;padding:0"><a class="btn" style="text-decoration:none;display:inline-block" href="laporan.html">Buka lampiran data dan metode</a><a class="btn ghost" style="text-decoration:none;display:inline-block" href="01_Data/grid_gabungan.csv">Unduh tabel grid</a><a class="btn ghost" style="text-decoration:none;display:inline-block" target="_blank" rel="noopener" href="https://github.com/neutronouts35-pixel/PL4016_2026_KBB_Kelompok1">Repositori</a></div>
+   <p class="tim">Tim: Faris Jundi Rabbani, Khaira Safina, Khansa Erlinda Yahya, Faqih Ahmad Zulfikar, Alissa Zikria. Rani adalah tokoh rekaan. Penggunaan AI (Claude, Anthropic) dijelaskan di lampiran. Data: OpenStreetMap contributors, Mapillary (CC BY-SA), BIG/TASWIL SRGI 2013, citra LST oleh tim.</p></div>`;},
+  setup(){document.querySelectorAll('#qs .qc').forEach(b=>b.onclick=()=>b.classList.toggle('open'));}}
 ];
-
-STEPS[9].panel=STEPS[8].panel;STEPS[9].setup=STEPS[8].setup;
+STEPS.forEach((s,i)=>{if(s.title==='Tebak: benarkah ada trotoar?')s.panel=null;});
+const gi=STEPS.findIndex(s=>s.title==='Apa yang terlihat dari jalan?');
+STEPS[gi+1].panel=STEPS[gi].panel;STEPS[gi+1].setup=STEPS[gi].setup;
 
 /* ============ peta ============ */
-const M={map:null,ready:false,grid:null,ml:null,kt:null,gv:null,bound:null,legend:null,bounds:null,tiles:null,
+const M={map:null,ready:false,grid:null,ml:null,kt:null,gv:null,lst:null,bound:null,legend:null,bounds:null,tiles:null,
  ES:{color:'#8d8199',weight:3,opacity:0,dashArray:'4 4'},
  edge(on){[this.ml,this.kt].forEach(l=>l.eachLayer(x=>{const p=x.feature.properties;if(p.dekat_batas||p.komp_dekat_batas)x.setStyle({opacity:on?.7:0});}));},
  PAL:['#fff1d6','#ffd08a','#ff9f5a','#f0525b','#7a1f5c'],
@@ -334,11 +445,13 @@ const M={map:null,ready:false,grid:null,ml:null,kt:null,gv:null,bound:null,legen
    this.ml=L.geoJSON(m,{style:f=>f.properties.dekat_batas?this.ES:{color:'#ff1744',weight:7,opacity:1}});
    const gc=x=>x<.1?'#e7f5c8':x<.2?'#b5e06a':x<.3?'#74c43a':x<.4?'#2f9e1f':'#0f6a1a';
    this.gv=L.geoJSON(v,{pointToLayer:(f,ll)=>L.circleMarker(ll,{radius:5,color:'#1d1b4b',weight:1,fillColor:gc(f.properties.gvi),fillOpacity:.95}),onEachFeature:(f,l)=>l.bindPopup(`<b>GVI ${f.properties.gvi.toFixed(3)}</b><br>${f.properties.hw} · ${f.properties.year}<br><a target="_blank" rel="noopener" href="https://www.mapillary.com/app/?pKey=${f.properties.id}">buka foto di Mapillary</a>`)});
+   this.map.createPane('lstp').style.zIndex=350;
+   this.lst=L.imageOverlay('assets/img/lst_kbb.png',[[-6.93786860231188,107.4353638772],[-6.7899160750174,107.54909059217]],{pane:'lstp',opacity:.92});
    this.bounds=this.bound.getBounds(); this.ready=true;
   });
  },
- pop(p){const F=[['GRID_ID','ID sel'],['iso_datar_mnt','Isochrone datar (mnt)'],['iso_lereng_mnt','Isochrone lereng (mnt)'],['km_jaringan_nontol','Jaringan non-tol (km)'],['persen_jalur_pejalan_eksplisit','% jalur pejalan'],['n_missing_link_interior','Missing link (interior)'],['cakupan_mapillary_persen','Cakupan Mapillary (%)'],['gvi_rata','GVI rata-rata']];
-  return '<table style="font-size:13px">'+F.map(x=>{let v=p[x[0]];if(v===null||v===undefined||Number.isNaN(v))v='-';return `<tr><td style="padding:1px 8px 1px 0;color:#5f5a86">${x[1]}</td><td><b>${v}</b></td></tr>`}).join('')+'</table>';},
+ pop(p){const F=[['GRID_ID','ID sel'],['iso_datar_mnt','Isochrone datar (mnt)'],['iso_lereng_mnt','Isochrone lereng (mnt)'],['km_jaringan_nontol','Jaringan non-tol (km)'],['persen_jalur_pejalan_eksplisit','% jalur pejalan'],['n_missing_link_interior','Missing link (interior)'],['cakupan_mapillary_persen','Cakupan Mapillary (%)'],['gvi_rata','GVI rata-rata'],['lst_rata','Suhu permukaan (°C)']];
+  return '<table style="font-size:13px">'+F.map(x=>{let v=p[x[0]];if(v===null||v===undefined||Number.isNaN(v))v='-';else if(typeof v==='number'&&!Number.isInteger(v))v=v.toFixed(2);return `<tr><td style="padding:1px 8px 1px 0;color:#5f5a86">${x[1]}</td><td><b>${v}</b></td></tr>`}).join('')+'</table>';},
  color(v,k){const s=this.SPEC[k];if(v===null||v===undefined||Number.isNaN(v))return null;const p=s.p||this.PAL;for(let i=0;i<s.c.length;i++){if(v<=s.c[i][0])return p[i];}return p[p.length-1];},
  shade(k){
   if(!this.ready)return;
@@ -346,13 +459,14 @@ const M={map:null,ready:false,grid:null,ml:null,kt:null,gv:null,bound:null,legen
   this.grid.setStyle(f=>{const c=this.color(f.properties[k],k);return {weight:.4,color:'#fff',fillColor:c||'#d9d4c8',fillOpacity:c?.85:.25};});
   this.legendOn(k);
  },
+ lstOn(){this.legendOff();this.lst.addTo(this.map);this.grid.setStyle({weight:.3,color:'#fff',fillColor:'#fff',fillOpacity:0});this.legend=L.control({position:'bottomright'});this.legend.onAdd=()=>{const d=L.DomUtil.create('div','legend');d.innerHTML='<b>Suhu permukaan (LST)</b><span class="grad"></span><span class="gl"><span>27 °C</span><span>42 °C</span></span>';return d;};this.legend.addTo(this.map);},
  legendOff(){if(this.legend){this.map.removeControl(this.legend);this.legend=null;}},
  legendOn(k){this.legendOff();const s=this.SPEC[k],p=s.p||this.PAL;this.legend=L.control({position:'bottomright'});this.legend.onAdd=()=>{const d=L.DomUtil.create('div','legend');d.innerHTML=s.c.map((c,i)=>`<div><i style="background:${p[i]}"></i>${c[1]}</div>`).join('')+'<div><i style="background:#d9d4c8"></i>tidak ada nilai</div>';return d;};this.legend.addTo(this.map);},
  toggle(k,on){const l=this[k];if(!l)return;on?l.addTo(this.map):this.map.removeLayer(l);},
  view(){const d=innerWidth>1000;this.map.invalidateSize();this.map.fitBounds(this.bounds,d?{paddingTopLeft:[520,70],paddingBottomRight:[20,20]}:{paddingTopLeft:[10,70],paddingBottomRight:[10,330]});},
  mode(v){
   if(!this.ready)return;
-  [this.ml,this.kt,this.gv].forEach(l=>this.map.removeLayer(l));
+  [this.ml,this.kt,this.gv,this.lst].forEach(l=>this.map.removeLayer(l));
   this.legendOff();
   if(v==='wilayah')this.shade(null);
   if(v==='putus'){this.shade(null);this.grid.setStyle({fillOpacity:.15});this.kt.addTo(this.map);this.ml.addTo(this.map);this.ml.bringToFront();}
@@ -373,7 +487,7 @@ function bindGame(gk,st){
   const i=+b.dataset.i,ok=i===g.c;SC[gk]=ok;
   document.querySelectorAll('#opts .opt').forEach(x=>{x.disabled=true;if(+x.dataset.i===g.c)x.classList.add('right');});
   if(!ok)b.classList.add('wrong');
-  $('rv').innerHTML=`<div class="reveal ${ok?'':'bad'}"><b>${ok?'Tepat!':'Belum tepat.'}</b> ${g.e}</div>`;
+  $('rv').innerHTML=`<div class="reveal ${ok?'':'bad'}"><b>${ok?'Tepat!':'Belum tepat.'}</b> ${g.e}</div>`+(st.tl?`<div class="tl"><b>Singkatnya:</b> ${st.tl}</div>`:'');
   document.querySelectorAll('#rv [data-c]').forEach(countUp);
   if(st.reveal)doReveal(st.reveal);
   unlock();
@@ -385,6 +499,7 @@ function doReveal(r){
   const c=document.createElement('div');c.className='chips';c.id='isoc';c.innerHTML='<button class="chip on" data-k="iso_datar_mnt">Datar</button><button class="chip" data-k="iso_lereng_mnt">Dengan lereng</button>';
   $('rv').appendChild(c);c.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{c.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));M.shade(b.dataset.k);});}
  if(r==='foto'){M.shade('cakupan_mapillary_persen');}
+ if(r==='lst'){M.lstOn();}
 }
 function countUp(el){const t=parseFloat(el.dataset.c),d=el.dataset.d?1:0,t0=performance.now();(function f(n){const p=Math.min(1,(n-t0)/1200),v=t*(1-Math.pow(1-p,3));el.textContent=d?v.toFixed(1).replace('.',','):fmt(Math.round(v));if(p<1)requestAnimationFrame(f);})(t0);}
 
@@ -397,7 +512,7 @@ function go(i){
  /* panggung */
  const sc=$('scene'),pa=$('panel'),mb=$('mapbox');
  [sc,pa,mb].forEach(x=>x.classList.remove('on'));
- if(st.stage==='scene'){sc.innerHTML=scene(st.scene)+(st.bubble?`<div class="bub" style="left:56%;top:36%">${st.bubble}</div>`:'');sc.classList.add('on');}
+ if(st.stage==='scene'){const mob=innerWidth<=1000;sc.innerHTML=scene(st.scene)+(st.bubble?`<div class="bub" style="left:${mob?'8%':'52%'};top:${mob?'12%':'24%'}">${st.bubble}</div>`:'')+(st.cover?'<div class="hero-t"><small>PL4016 · KELOMPOK 1</small><b>15 menit<br>menuju stasiun</b></div>':'');sc.classList.add('on');}
  if(st.stage==='panel'){
   pa.classList.toggle('dark',!!st.dark);
   if(!(st.keep&&prev&&prev.stage==='panel')){pa.innerHTML=st.panel?st.panel():'';pa.scrollTop=0;}

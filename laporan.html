@@ -72,7 +72,7 @@ footer{padding:36px 24px;color:var(--mute);font-size:14px}
 </div></header>
 
 <nav><div class="wrap">
-<a href="#ringkasan">Ringkasan</a><a href="#peta">Peta interaktif</a><a href="#mapillary">Cek Mapillary</a><a href="#jalur">Jalur terputus</a><a href="#gvi">Green View Index</a><a href="#mcda">Indeks dan prioritas</a><a href="#batas">Keterbatasan</a><a href="#reproduksi">Reproduksi</a><a href="#ai">Penggunaan AI</a><a href="#tim">Tim</a>
+<a href="#ringkasan">Ringkasan</a><a href="#peta">Peta interaktif</a><a href="#mapillary">Cek Mapillary</a><a href="#jalur">Jalur terputus</a><a href="#gvi">Green View Index</a><a href="#lst">LST</a><a href="index.html">← Perjalanan</a><a href="#mcda">Indeks dan prioritas</a><a href="#batas">Keterbatasan</a><a href="#reproduksi">Reproduksi</a><a href="#ai">Penggunaan AI</a><a href="#tim">Tim</a>
 </div></nav>
 
 <section id="ringkasan"><div class="wrap">
@@ -175,11 +175,27 @@ footer{padding:36px 24px;color:var(--mute);font-size:14px}
 <p>Model: <code>nvidia/segformer-b0-finetuned-cityscapes-1024-1024</code>, masukan 512 px, 20% bagian bawah foto dibuang (kap mobil), kelas Cityscapes: vegetation, terrain, sidewalk, road, sky. Foto tidak diunggah ke repositori (lisensi CC-BY-SA); gunakan kolom <code>id</code> untuk membuka foto di Mapillary.</p>
 </div></section>
 
+<section id="lst"><div class="wrap">
+<h2>Suhu permukaan tanah (LST)</h2>
+<p class="lead">Raster LST dari anggota tim (resolusi sekitar 30 m, 26,1 sampai 51,7 °C, rata-rata 33,9 °C) diolah menjadi rata-rata per sel heksagon (kolom <code>lst_rata</code>, 2.020 dari 2.031 sel).</p>
+<div class="cards"><div class="card"><b>36,7 vs 32,9 °C</b><span>rata-rata sel di dalam vs di luar jangkauan 15 menit (selisih 3,8 °C)</span></div>
+<div class="card"><b>2,5×</b><span>kerapatan jalan pada 10% sel terpanas (23,6 vs 9,6 km/km²); hanya 2,2% jaringannya jalur pejalan eksplisit</span></div>
+<div class="card"><b>r = -0,35</b><span>korelasi LST dengan GVI pada 167 sel yang punya foto: makin hijau, makin sejuk</span></div></div>
+<div class="warn"><b>Batas klaim.</b> Ini satu citra (tanggal belum tercatat di berkas), mengukur suhu permukaan dan bukan suhu yang dirasakan orang, dan korelasi bukan bukti sebab-akibat. Raster tidak mencakup sekitar 0,6 km paling utara wilayah studi. Rata-rata sel dihitung dari jendela 5 × 5 piksel di titik tengah sel. Berkas: <a href="01_Data/lst_kbb_30m.tif">lst_kbb_30m.tif</a>.</div>
+</div></section>
+
 <section id="mcda"><div class="wrap">
 <h2>Indeks defisit dan prioritas ruas 100 m</h2>
-<p class="lead">Bagian ini menjawab pertanyaan ketiga: di mana intervensi perlu diprioritaskan.</p>
-<div class="warn"><span class="tag wait">Menyusul</span> Definisi indeks, bobot MCDA beserta dasarnya, dan batas kelas sedang difinalisasi tim analisis. Parameter akan dicatat pada <code>02_Process/MCDA_parameter.md</code> supaya prioritas ruas 100 m dapat diukur dan dihitung ulang. Hingga bagian ini terisi, halaman ini tidak mengklaim peringkat prioritas.</div>
-<p>Rencana alur: indeks defisit per grid (permintaan, akses, kualitas), klasifikasi kelas, pengelompokan spasial dengan Local Moran's I bivariat, lalu pemeringkatan ruas 100 m pada sel prioritas. Kualitas jalur dari foto hanya masuk pada tahap ruas.</p>
+<p class="lead">Parameter berikut diambil dari laporan kelompok (Bab III). Hasil angka indeks, batas Jenks, dan daftar ruas prioritas belum tersedia di laporan dan karena itu tidak diklaim di sini.</p>
+<table><tr><th>Komponen</th><th>Isi</th></tr>
+<tr><td>Normalisasi</td><td>Min-max ke skala 0 sampai 1. Indikator defisit dinormalisasi positif, indikator akses baik dibalik, sehingga 1 = defisit tertinggi.</td></tr>
+<tr><td>Rumus</td><td>AD = (P + K + Q) / 3 dan IDA = 0,5 D + 0,5 AD</td></tr>
+<tr><td>Bobot awal</td><td>Demand (D) 50%. Defisit akses (AD) 50%, dibagi sama rata: keterjangkauan (P) 16,67%, konektivitas (K) 16,67%, kualitas (Q) 16,67%.</td></tr>
+<tr><td>Indikator</td><td>D: WorldPop dan GHSL dikalibrasi BPS. P: isochrone 15 menit, 4,5 km/jam. K: intersection density dan detour index. Q: rasio jalan bertrotoar, audit Mapillary, LST, NDVI.</td></tr>
+<tr><td>Kelas</td><td>Natural Breaks (Jenks), tiga kelas: rendah, sedang, tinggi. Angka batas ditetapkan setelah seluruh sel dihitung.</td></tr>
+<tr><td>Uji sensitivitas</td><td>Skenario A 50/50, B 60/40 (demand dominan), C 40/60 (akses dominan), serta grid 200, 250, dan 300 m.</td></tr>
+<tr><td>Ruas 100 m</td><td>Sel prioritas tinggi menyaring jalan, dipotong 100 m, diperingkat, lalu diambil 5 sampai 10 ruas.</td></tr></table>
+<div class="note"><b>Dua hal yang perlu dijaga.</b> (1) Tabel 3.3.3 pada laporan memberi label "Pedestrian Demand (Keterjangkauan) 50%" padahal tiga baris 16,67% adalah komponen defisit akses, bukan demand. (2) Karena IDA dijumlahkan, sel yang sangat padat tetapi akses baik dapat berskor lebih tinggi daripada sel jarang berakses buruk. Pemeriksaan bivariat (padat dan defisit tinggi) atau uji sensitivitas dapat mengatasinya.</div>
 </div></section>
 
 <section id="batas"><div class="wrap">
@@ -191,7 +207,7 @@ footer{padding:36px 24px;color:var(--mute);font-size:14px}
 <li><b>Missing link adalah kandidat otomatis</b> dari data OSM, belum dicek lapangan.</li>
 <li><b>Segmentasi semantik memiliki galat.</b> Kelas sidewalk sering keliru di jalan Indonesia, dan foto dasbor lensa lebar menghadap depan. GVI sangat dipengaruhi musim, jam, dan arah kamera.</li>
 <li><b>Isochrone dihitung dari titik tengah sel.</b> Sel yang hanya sebagian tertutup dapat tidak terhitung. Parameter kecepatan dan fungsi lereng dicatat di README.</li>
-<li><b>Ukuran sel.</b> Luas sel sekitar 62.800 m² (sisi ±155 m). Dokumen lain yang menyebut sel 250 m perlu disesuaikan.</li>
+<li><b>Ukuran sel.</b> Luas sel sekitar 62.800 m² (sisi heksagon ±155 m), setara kotak 250 × 250 m (62.500 m²). Sebut sebagai "heksagon seluas kotak 250 m" agar konsisten dengan laporan.</li>
 <li><b>Efek MAUP.</b> Hasil dapat berubah bila ukuran atau bentuk sel diubah.</li>
 </ul>
 </div></section>
@@ -205,7 +221,8 @@ footer{padding:36px 24px;color:var(--mute);font-size:14px}
 ├─ 03_Output/      grafik, lembar cek manual
 ├─ 04_Report/      laporan teknis
 ├─ 05_Presentation/
-└─ index.html      halaman ini</pre>
+├─ index.html      perjalanan bernarasi (halaman utama)
+└─ laporan.html    halaman ini (lampiran data dan metode)</pre>
 <h3>Parameter yang dipakai</h3>
 <table>
 <tr><th>Tahap</th><th>Parameter</th></tr>

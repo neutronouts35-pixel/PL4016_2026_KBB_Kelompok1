@@ -27,6 +27,7 @@ Satu baris per sel heksagon (2.031 sel, GRID_ID sama dengan layer grid di Walkab
 | n_foto_gvi | jumlah foto Mapillary yang dianalisis GVI dan jatuh di sel ini (non-tol) | gvi_gabungan.csv |
 | gvi_rata | rata-rata GVI foto di sel (kosong bila n_foto_gvi = 0). Hanya 167 dari 2.031 sel punya nilai | gvi_gabungan.csv |
 | dalam_wilayah_studi | titik tengah sel berada di dalam batas 3 kecamatan | deliniasi |
+| lst_rata | rata-rata suhu permukaan tanah (°C) pada jendela 5 × 5 piksel (±150 m) di titik tengah sel. Kosong pada 11 sel di luar cakupan raster | lst_kbb_30m.tif |
 | lon, lat | titik tengah sel | dihitung |
 
 ## File pendukung
@@ -39,7 +40,10 @@ Satu baris per sel heksagon (2.031 sel, GRID_ID sama dengan layer grid di Walkab
 
 ## Yang BELUM ada di paket ini
 - SPI, bobot MCDA, batas kelas, deficit index, prioritas ruas 100 m.
-- Penduduk (WorldPop, GHSL, BPS), lereng/DEM, NDVI/LST.
+- Penduduk (WorldPop, GHSL, BPS), lereng/DEM, NDVI.
+
+## LST
+- lst_kbb_30m.tif: raster suhu permukaan (°C), WGS84, 422 × 548 piksel (±30 m), nodata -9999. Dibaca dari LST kbb.lpkx milik anggota tim (nama lapisan LST_Ngamprah_Batujajar__Clip). Statistik raster cocok dengan metadata ArcGIS (min 26,13, maks 51,66, rata-rata 33,95). Tanggal citra dan sensor belum tercatat di berkas, tanyakan ke pembuatnya sebelum dikutip. Raster tidak mencakup sekitar 0,6 km paling utara wilayah studi.
 
 ## Berkas GVI
 - gvi_gabungan.csv/.geojson: 546 foto (364 arteri, 182 jalan lokal) setelah foto dalam 40 m dari jalan tol dibuang. Kolom: id foto, hw (kelas jalan OSM), year, lon, lat, gvi (proporsi piksel vegetasi), gvi_plus_terrain, trotoar (proporsi piksel berlabel sidewalk oleh model, BUKAN bukti trotoar ada), jalan, langit, kelompok.
@@ -52,5 +56,6 @@ Satu baris per sel heksagon (2.031 sel, GRID_ID sama dengan layer grid di Walkab
 2. Cakupan Mapillary rendah (sekitar 21% jalan, 2022 mendominasi) dan condong ke jalan arteri. Jangan dipakai sebagai ukuran kualitas jalan tanpa penyesuaian.
 3. Konektivitas di sini murni topologi jaringan. Itu tidak membuktikan trotoar ada.
 4. Kecepatan jalan, fungsi lereng, dan titik asal isochrone belum dikonfirmasi. Sel isochrone dihitung dari titik tengah sel, jadi sel yang sebagian saja tertutup bisa tidak terhitung.
-5. Luas sel sekitar 62.800 m2 (sisi sekitar 155 m), bukan 250 m seperti di slide. Samakan sebelum presentasi.
+5. Luas sel sekitar 62.800 m2 (sisi heksagon sekitar 155 m), setara kotak 250 x 250 m (62.500 m2). Tulis 'heksagon seluas kotak 250 m' agar konsisten dengan laporan.
+7. LST adalah satu citra dan mengukur suhu permukaan, bukan suhu yang dirasakan orang. Korelasi dengan variabel lain bukan bukti sebab-akibat.
 6. Atribusi: OpenStreetMap contributors (ODbL), Mapillary (CC-BY-SA, foto tidak disertakan, hanya ID).
