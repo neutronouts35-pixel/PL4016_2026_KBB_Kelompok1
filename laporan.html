@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Akses Pejalan Kaki di Koridor Perkotaan KBB | PL4016 Kelompok 1</title>
+<meta name="description" content="Hasil sementara analisis akses pejalan kaki di Padalarang, Ngamprah, dan Batujajar (Kabupaten Bandung Barat). PL4016 Analitika dan Informatika Perkotaan, ITB.">
+<link rel="stylesheet" href="assets/leaflet/leaflet.css">
+<style>
+:root{--ink:#16221f;--mute:#5c6b66;--line:#dfe6e2;--bg:#fbfcfb;--card:#ffffff;--g1:#0f5c4a;--g2:#2f8f6f;--g3:#a8d5c2;--amb:#d98e1f;--red:#b4432f;--soft:#eef5f1}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;font-size:17px}
+a{color:var(--g1)}
+header.hero{background:linear-gradient(135deg,#0b3d31 0%,#0f5c4a 55%,#2f8f6f 100%);color:#fff;padding:72px 24px 56px}
+.wrap{max-width:960px;margin:0 auto}
+.hero small{letter-spacing:.12em;text-transform:uppercase;opacity:.8;font-size:13px}
+.hero h1{font-size:clamp(28px,5vw,46px);line-height:1.15;margin:14px 0 16px;font-weight:700}
+.hero p{max-width:720px;opacity:.92;margin:0 0 6px}
+.badge{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:4px 12px;font-size:13px;margin:14px 8px 0 0}
+nav{position:sticky;top:0;z-index:1000;background:rgba(251,252,251,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:18px;overflow-x:auto;padding:10px 24px;white-space:nowrap;font-size:14px}
+nav a{text-decoration:none;color:var(--mute)}
+nav a:hover{color:var(--g1)}
+section{padding:54px 24px;border-bottom:1px solid var(--line)}
+section h2{font-size:28px;margin:0 0 8px;line-height:1.25}
+section h3{font-size:19px;margin:28px 0 8px}
+.lead{color:var(--mute);margin:0 0 24px;max-width:760px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:22px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card b{display:block;font-size:34px;line-height:1.1;color:var(--g1);letter-spacing:-.01em}
+.card span{display:block;font-size:14px;color:var(--mute);margin-top:6px}
+.note{background:var(--soft);border-left:4px solid var(--g2);padding:14px 18px;border-radius:8px;margin:18px 0;font-size:15.5px}
+.warn{background:#fdf3e3;border-left:4px solid var(--amb);padding:14px 18px;border-radius:8px;margin:18px 0;font-size:15.5px}
+.tag{display:inline-block;font-size:12px;border-radius:6px;padding:2px 8px;background:var(--soft);color:var(--g1);font-weight:600;margin-right:6px}
+.tag.wait{background:#fdf3e3;color:#8a5a0a}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:14px 0}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:600}
+.bars{margin:16px 0}
+.bar{display:grid;grid-template-columns:130px 1fr 118px;gap:10px;align-items:center;font-size:14.5px;margin:6px 0}
+.bar .t{background:#e9efec;border-radius:6px;height:20px;overflow:hidden}
+.bar .t i{display:block;height:100%;background:var(--g2);border-radius:6px}
+.bar .v{color:var(--mute);text-align:right;font-variant-numeric:tabular-nums}
+#mapwrap{position:relative;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:14px}
+#map{height:560px;background:#e8eeeb}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px 18px;margin:12px 0 4px;align-items:center;font-size:15px}
+.ctrl select{font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.ctrl label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.legend{background:#fff;padding:10px 12px;border-radius:10px;border:1px solid var(--line);font-size:13px;line-height:1.5;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.legend i{display:inline-block;width:14px;height:14px;margin-right:6px;vertical-align:-2px;border-radius:3px;border:1px solid rgba(0,0,0,.15)}
+.dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin:14px 0}
+.dl a{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-decoration:none;color:var(--ink);font-size:15px}
+.dl a small{display:block;color:var(--mute);font-size:13px}
+.dl a:hover{border-color:var(--g2)}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:16px 0}
+.flow div{flex:1 1 150px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14.5px}
+.flow div b{display:block;font-size:22px;color:var(--g1)}
+code,pre{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:13.5px}
+pre{background:#101c19;color:#d7efe5;padding:14px 16px;border-radius:10px;overflow:auto}
+footer{padding:36px 24px;color:var(--mute);font-size:14px}
+@media(max-width:640px){.bar{grid-template-columns:100px 1fr 80px}body{font-size:16px}}
+</style>
+</head>
+<body>
+
+<header class="hero"><div class="wrap">
+<small>PL4016 Analitika dan Informatika Perkotaan · Institut Teknologi Bandung · Kelompok 1</small>
+<h1>Peningkatan Akses Pejalan Kaki di Koridor Perkotaan Kabupaten Bandung Barat</h1>
+<p>Padalarang, Ngamprah, dan Batujajar. Halaman ini memuat data, proses, dan hasil sementara analisis, supaya setiap angka dapat ditelusuri ke berkasnya.</p>
+<span class="badge">Hasil sementara untuk UAS, 18 Desember 2026</span><span class="badge">Wilayah studi ±116,6 km²</span><span class="badge">2.031 sel heksagon</span>
+</div></header>
+
+<nav><div class="wrap">
+<a href="#ringkasan">Ringkasan</a><a href="#peta">Peta interaktif</a><a href="#mapillary">Cek Mapillary</a><a href="#jalur">Jalur terputus</a><a href="#gvi">Green View Index</a><a href="#mcda">Indeks dan prioritas</a><a href="#batas">Keterbatasan</a><a href="#reproduksi">Reproduksi</a><a href="#ai">Penggunaan AI</a><a href="#tim">Tim</a>
+</div></nav>
+
+<section id="ringkasan"><div class="wrap">
+<h2>Ringkasan temuan</h2>
+<p class="lead">Pertanyaan yang diajukan: seberapa jauh akses pejalan kaki dapat diandalkan di tiga kecamatan ini, dan di mana ruas jalan perlu diprioritaskan. Bagian di bawah ini yang sudah selesai dihitung dan dapat dicek ulang.</p>
+<div class="cards">
+<div class="card"><b>96.950</b><span>foto Mapillary di wilayah studi, 57% di antaranya berasal dari tahun 2022</span></div>
+<div class="card"><b>20%</b><span>panjang jalan non-tol (±1.149 km) yang tertutup foto Mapillary. 74% jalan lokal tidak punya satu foto pun</span></div>
+<div class="card"><b>22% → 17%</b><span>sel yang terjangkau jalan kaki dalam 15 menit: 455 sel (datar) menjadi 343 sel (dengan lereng), turun sekitar 25%</span></div>
+<div class="card"><b>4,6%</b><span>jaringan jalan OSM yang berupa jalur pejalan eksplisit (54,7 dari 1.192 km)</span></div>
+<div class="card"><b>33 + 17</b><span>kandidat missing link dan komponen jaringan terputus di dalam wilayah (±0,9 km). Sisanya menempel di batas wilayah dan belum pasti</span></div>
+<div class="card"><b>0,265</b><span>Green View Index terbobot panjang jaringan (arteri 0,201, jalan lokal 0,269) dari 546 foto</span></div>
+</div>
+<div class="note"><b>Cara membaca.</b> Angka OSM dan Mapillary menggambarkan <i>data yang tersedia</i>, bukan kondisi lapangan. Jalur pejalan OSM yang sedikit dapat berarti trotoar belum dipetakan, dan cakupan foto yang rendah berarti kualitas jalur lokal belum dapat dinilai dari foto. Karena itu kualitas jalur masuk hanya pada tahap ruas 100 m, tidak pada indeks grid.</div>
+<h3>Status pekerjaan</h3>
+<table>
+<tr><th>Komponen</th><th>Status</th></tr>
+<tr><td>Grid heksagon, isochrone datar dan lereng, tabel grid gabungan</td><td><span class="tag">Selesai</span> tersedia di <code>01_Data/grid_gabungan.csv</code></td></tr>
+<tr><td>Cek ketersediaan dan cakupan Mapillary</td><td><span class="tag">Selesai</span></td></tr>
+<tr><td>Pemetaan jalur terputus dan missing link (dari OSM)</td><td><span class="tag">Selesai</span> kandidat interior, belum diverifikasi lapangan; bagian di batas wilayah belum pasti</td></tr>
+<tr><td>Green View Index dengan segmentasi semantik</td><td><span class="tag">Selesai</span> verifikasi manual foto oleh tim menyusul</td></tr>
+<tr><td>Indeks defisit, bobot MCDA, batas kelas, prioritas ruas 100 m</td><td><span class="tag wait">Difinalisasi tim</span> parameter dicatat di <code>02_Process/MCDA_parameter.md</code></td></tr>
+</table>
+</div></section>
+
+<section id="peta"><div class="wrap">
+<h2>Peta interaktif</h2>
+<p class="lead">Pilih variabel untuk mewarnai sel heksagon. Klik sel untuk melihat semua atributnya.</p>
+<div class="ctrl">
+<label>Variabel
+<select id="sel">
+<option value="iso_datar_mnt">Isochrone datar (menit)</option>
+<option value="iso_lereng_mnt">Isochrone dengan lereng (menit)</option>
+<option value="cakupan_mapillary_persen">Cakupan Mapillary (% panjang jalan)</option>
+<option value="persen_jalur_pejalan_eksplisit">Jalur pejalan eksplisit OSM (%)</option>
+<option value="kerapatan_jalan_km_km2">Kerapatan jalan (km/km²)</option>
+<option value="n_kandidat_missing_link">Kandidat missing link (jumlah)</option>
+<option value="gvi_rata">GVI rata-rata sel</option>
+</select></label>
+<label><input type="checkbox" id="cML" checked> Missing link</label>
+<label><input type="checkbox" id="cKT"> Komponen terputus</label>
+<label><input type="checkbox" id="cGV"> Titik foto GVI</label>
+</div>
+<div id="mapwrap"><div id="map"></div></div>
+<p style="font-size:14px;color:var(--mute)">Peta dasar © kontributor OpenStreetMap. Sel abu-abu = tidak ada nilai (di luar jangkauan 15 menit, tanpa jalan, atau tanpa foto GVI).</p>
+</div></section>
+
+<section id="mapillary"><div class="wrap">
+<h2>Cek ketersediaan Mapillary</h2>
+<p class="lead">Sebelum memakai foto jalan untuk menilai kualitas jalur, cakupannya diperiksa dulu lewat API Mapillary v4 (seluruh area studi, dipecah per kotak).</p>
+<h3>Foto per tahun</h3>
+<div class="bars" id="bTahun"></div>
+<p>Lonjakan 2022 sangat dominan. Foto panorama 21,1%, ada 1.162 sequence dengan median 83 foto per sequence.</p>
+<h3>Persen panjang jalan yang tertutup foto, per kelas jalan OSM</h3>
+<div class="bars" id="bCov"></div>
+<div class="warn"><b>Kesimpulan.</b> Cakupan baik hanya di jalan arteri (trunk, secondary). Jalan lokal, yang mendominasi jaringan (±1.071 km), tercakup sekitar 18% pada kelas residential, 74% panjangnya tanpa satu foto pun, dan hanya 12% yang tercakup ≥80%. Foto Mapillary di sini layak sebagai <b>sampel validasi</b>, bukan sebagai ukuran yang merata untuk seluruh wilayah. Pada galeri awal, semua foto contoh ternyata dari jalan tol, yang kemudian disaring (lihat bagian GVI).</div>
+<p>Berkas: <code>01_Data/mapillary_cakupan_jalan.geojson</code>, <code>mapillary_cakupan_grid.geojson</code>, <code>03_Output/fig_*.png</code>. Panjang dihitung dari jaringan OSM tanpa menghitung dua kali ruas dua arah.</p>
+</div></section>
+
+<section id="jalur"><div class="wrap">
+<h2>Jalur terputus dan missing link</h2>
+<p class="lead">Jaringan jalan OSM diubah menjadi graf, lalu dicari bagian yang terpisah dan celah kecil di antaranya.</p>
+<div class="cards">
+<div class="card"><b>17</b><span>komponen jaringan terputus di dalam wilayah (±0,9 km). 69 komponen lain (19,6 km) menyentuh batas wilayah</span></div>
+<div class="card"><b>33</b><span>kandidat missing link di dalam wilayah (celah 3 sampai 30 m). 74 kandidat lain menempel di batas</span></div>
+</div>
+<p><b>Metode.</b> Jalan tol dikeluarkan. Semua titik vertex dibulatkan ke 1 m sebagai simpul, komponen graf dihitung dengan <code>networkx</code>, lalu ujung buntu dicocokkan ke simpul komponen lain dalam radius sekitar 30 m.</p>
+<div class="warn"><b>Koreksi penting.</b> Data jalan OSM yang dipakai sudah dipotong pada batas wilayah studi. Dari 107 kandidat, 74 berjarak kurang dari 50 m dari batas, dan dari 86 komponen, 69 menyentuh batas (19,6 dari 20,5 km). Itu kemungkinan besar artefak pemotongan, bukan keterputusan nyata, karena sambungannya bisa berada di luar wilayah. Yang dapat dipercaya adalah bagian <i>interior</i>: 17 komponen (±0,9 km) dan 33 kandidat missing link. Penyelesaian penuh membutuhkan data OSM dengan penyangga di luar batas.</div>
+<div class="warn"><b>Batas klaim.</b> Ini kandidat dari data OSM, belum diverifikasi lapangan. Konektivitas ini bersifat topologis: jaringan yang tersambung tidak membuktikan trotoar tersedia di sepanjang ruasnya. Sebagian celah dapat berupa kesalahan digitasi OSM, bukan hambatan nyata.</div>
+<p>Berkas: <code>01_Data/kandidat_missing_links_osm.geojson</code>, <code>komponen_terputus_osm.geojson</code>. Lapisan keduanya dapat dinyalakan di peta di atas.</p>
+</div></section>
+
+<section id="gvi"><div class="wrap">
+<h2>Green View Index (GVI)</h2>
+<p class="lead">GVI adalah persentase piksel vegetasi pada foto setinggi pandangan mata. Piksel diberi label oleh model segmentasi semantik, lalu proporsi label "vegetation" dihitung per foto.</p>
+<div class="flow">
+<div><b>96.950</b>foto di wilayah studi</div>
+<div><b>614</b>foto dianalisis: 500 acak (putaran 1) + 114 khusus jalan lokal (putaran 2)</div>
+<div><b>546</b>setelah foto dalam 40 m dari jalan tol dibuang: 364 arteri, 182 jalan lokal</div>
+</div>
+<p><b>Penyaringan.</b> Hanya foto sejak 2020, bukan panorama, berjarak ≤25 m dari jalan OSM, maksimal satu foto per kotak 60 m. Putaran kedua ditambahkan karena sampel acak condong ke jalan arteri, sedangkan jalan lokal mendominasi jaringan. Hasil digabung dan diberi bobot menurut panjang jaringan (arteri ±6%, lokal ±94%).</p>
+<h3>Hasil</h3>
+<table>
+<tr><th>Kelompok</th><th>n foto</th><th>GVI rata-rata</th><th>Selang 95% (galat sampling)</th></tr>
+<tr><td>Jalan arteri</td><td>364</td><td>0,201</td><td>±0,022</td></tr>
+<tr><td>Jalan lokal yang tercakup Mapillary</td><td>182</td><td>0,269</td><td>±0,034</td></tr>
+<tr><td><b>Terbobot panjang jaringan</b></td><td>546</td><td><b>0,265</b></td><td>setara dengan jalan lokal</td></tr>
+</table>
+<div class="bars" id="bGvi"></div>
+<p>Trunk (jalan raya utama) paling rendah, sedangkan secondary dan residential tertinggi. Angka lokal berlaku untuk <i>jalan lokal yang kebetulan tercakup foto</i>, bukan seluruh jalan lokal.</p>
+<h3>Validasi dan koreksi yang dilakukan</h3>
+<table>
+<tr><th>Temuan</th><th>Tindakan</th></tr>
+<tr><td>Galeri awal berisi foto jalan tol (kamera dasbor menghadap depan, tanpa pejalan kaki)</td><td>Ruas motorway dibuang dari sampel</td></tr>
+<tr><td>Foto tol di samping jalan lokal ikut terpasang ke jalan lokal (28 dari 114 foto putaran 2)</td><td>Semua foto dalam radius 40 m dari ruas tol dibuang (66 foto total)</td></tr>
+<tr><td>Model mengenali bahu jalan, teras toko, dan peron stasiun sebagai "sidewalk". Model menilai 57% sampai 64% foto punya piksel trotoar, padahal penilaian visual awal terhadap 30 foto menunjukkan jauh lebih sedikit, kira-kira kurang dari 20%</td><td>Kolom <code>trotoar</code> tidak dipakai sebagai klaim. Lembar cek manual 242 foto disiapkan untuk verifikasi tim (<code>03_Output/cek_manual/</code>), hasilnya dilaporkan setelah terisi</td></tr>
+<tr><td>Foto buram, malam, atau tertutup truk</td><td>Ditandai pada lembar cek manual (kolom layak_dipakai)</td></tr>
+</table>
+<div class="note"><b>Peran GVI dalam indeks.</b> Hanya 167 dari 2.031 sel (8%) memiliki foto GVI, dan 104 sel punya ≥3 foto. GVI karena itu dipakai sebagai atribut tingkat ruas dan bahan validasi. Untuk indeks grid, vegetasi sebaiknya memakai NDVI yang menutup seluruh sel, lalu GVI dibandingkan dengan NDVI pada sel yang punya foto.</div>
+<p>Model: <code>nvidia/segformer-b0-finetuned-cityscapes-1024-1024</code>, masukan 512 px, 20% bagian bawah foto dibuang (kap mobil), kelas Cityscapes: vegetation, terrain, sidewalk, road, sky. Foto tidak diunggah ke repositori (lisensi CC-BY-SA); gunakan kolom <code>id</code> untuk membuka foto di Mapillary.</p>
+</div></section>
+
+<section id="mcda"><div class="wrap">
+<h2>Indeks defisit dan prioritas ruas 100 m</h2>
+<p class="lead">Bagian ini menjawab pertanyaan ketiga: di mana intervensi perlu diprioritaskan.</p>
+<div class="warn"><span class="tag wait">Menyusul</span> Definisi indeks, bobot MCDA beserta dasarnya, dan batas kelas sedang difinalisasi tim analisis. Parameter akan dicatat pada <code>02_Process/MCDA_parameter.md</code> supaya prioritas ruas 100 m dapat diukur dan dihitung ulang. Hingga bagian ini terisi, halaman ini tidak mengklaim peringkat prioritas.</div>
+<p>Rencana alur: indeks defisit per grid (permintaan, akses, kualitas), klasifikasi kelas, pengelompokan spasial dengan Local Moran's I bivariat, lalu pemeringkatan ruas 100 m pada sel prioritas. Kualitas jalur dari foto hanya masuk pada tahap ruas.</p>
+</div></section>
+
+<section id="batas"><div class="wrap">
+<h2>Keterbatasan</h2>
+<ul>
+<li><b>Cakupan Mapillary rendah dan tidak merata.</b> Sekitar 20% jalan non-tol, condong ke arteri dan ke satu tahun (2022). Foto tidak dapat mewakili seluruh jalan lokal.</li>
+<li><b>OSM belum lengkap untuk jalur pejalan.</b> Jalur pejalan eksplisit hanya 4,6% jaringan. Nilai rendah mencerminkan pemetaan, bukan pasti ketiadaan trotoar.</li>
+<li><b>Konektivitas bersifat topologis.</b> Tersambung di graf tidak berarti ada trotoar yang layak.</li>
+<li><b>Missing link adalah kandidat otomatis</b> dari data OSM, belum dicek lapangan.</li>
+<li><b>Segmentasi semantik memiliki galat.</b> Kelas sidewalk sering keliru di jalan Indonesia, dan foto dasbor lensa lebar menghadap depan. GVI sangat dipengaruhi musim, jam, dan arah kamera.</li>
+<li><b>Isochrone dihitung dari titik tengah sel.</b> Sel yang hanya sebagian tertutup dapat tidak terhitung. Parameter kecepatan dan fungsi lereng dicatat di README.</li>
+<li><b>Ukuran sel.</b> Luas sel sekitar 62.800 m² (sisi ±155 m). Dokumen lain yang menyebut sel 250 m perlu disesuaikan.</li>
+<li><b>Efek MAUP.</b> Hasil dapat berubah bila ukuran atau bentuk sel diubah.</li>
+</ul>
+</div></section>
+
+<section id="reproduksi"><div class="wrap">
+<h2>Paket reproduksi</h2>
+<p class="lead">Struktur repositori mengikuti ketentuan KAK. Langkah dan parameter tercatat sehingga hasil dapat ditelusuri ulang.</p>
+<pre>PL4016_2026_KBB_Kelompok1/
+├─ 01_Data/        data hasil olahan + KAMUS_DATA.md
+├─ 02_Process/     notebook Colab, kode GVI, skrip tabel grid, template parameter MCDA
+├─ 03_Output/      grafik, lembar cek manual
+├─ 04_Report/      laporan teknis
+├─ 05_Presentation/
+└─ index.html      halaman ini</pre>
+<h3>Parameter yang dipakai</h3>
+<table>
+<tr><th>Tahap</th><th>Parameter</th></tr>
+<tr><td>Mapillary</td><td>API v4, endpoint <code>images</code>, bbox dipecah rekursif bila hasil mencapai 2.000 foto, batas wilayah = deliniasi 3 kecamatan (BIG/TASWIL SRGI 2013)</td></tr>
+<tr><td>Penyaringan GVI</td><td>tahun ≥ 2020, bukan panorama, ≤25 m dari jalan OSM, satu foto per kotak 60 m, jalan tol dibuang, foto dalam 40 m dari tol dibuang</td></tr>
+<tr><td>Pengambilan sampel</td><td>putaran 1: 500 foto acak (seed 1 dan 2); putaran 2: foto jalan lokal yang belum terpakai (seed 3)</td></tr>
+<tr><td>Segmentasi</td><td>SegFormer-b0 Cityscapes, 512 px, buang 20% bawah foto, batch 8</td></tr>
+<tr><td>Proyeksi hitungan jarak</td><td>EPSG:32748 (UTM 48S)</td></tr>
+<tr><td>Missing link</td><td>simpul dibulatkan 1 m, celah ≤ ±30 m antar komponen, jalan tol dikeluarkan</td></tr>
+</table>
+<h3>Unduh data</h3>
+<div class="dl">
+<a href="01_Data/grid_gabungan.csv">grid_gabungan.csv<small>2.031 sel, seluruh atribut</small></a>
+<a href="01_Data/grid_gabungan.geojson">grid_gabungan.geojson<small>sel heksagon + atribut</small></a>
+<a href="01_Data/gvi_gabungan.csv">gvi_gabungan.csv<small>546 foto, nilai GVI</small></a>
+<a href="01_Data/kandidat_missing_links_osm.geojson">kandidat_missing_links_osm.geojson<small>107 garis (33 interior)</small></a>
+<a href="01_Data/komponen_terputus_osm.geojson">komponen_terputus_osm.geojson<small>86 komponen (17 interior)</small></a>
+<a href="01_Data/mapillary_cakupan_jalan.geojson">mapillary_cakupan_jalan.geojson<small>cakupan per ruas jalan (10 MB)</small></a>
+<a href="01_Data/KAMUS_DATA.md">KAMUS_DATA.md<small>arti tiap kolom dan catatan kehati-hatian</small></a>
+<a href="02_Process/01_Cek_Mapillary_KBB.ipynb">01_Cek_Mapillary_KBB.ipynb<small>notebook Colab cek cakupan</small></a>
+</div>
+<p>Token API Mapillary tidak disertakan dan tidak boleh dimasukkan ke repositori. Gunakan Colab Secrets bernama <code>MAPILLARY_TOKEN</code>.</p>
+</div></section>
+
+<section id="ai"><div class="wrap">
+<h2>Pernyataan penggunaan AI</h2>
+<p>Sesuai ketentuan KAK 2.8, tim menyatakan penggunaan AI sebagai berikut.</p>
+<ul>
+<li><b>Alat:</b> Claude (Anthropic).</li>
+<li><b>Dipakai untuk:</b> menulis kode notebook Colab (pengambilan data Mapillary, segmentasi semantik GVI), menghitung kandidat missing link dari data OSM, menyusun tabel grid gabungan, merancang halaman ini, dan memberi saran metodologis.</li>
+<li><b>Dikerjakan dan diverifikasi tim:</b> pembuatan grid heksagon, isochrone, dan analisis di ArcGIS Pro; menjalankan seluruh kode dan memeriksa keluarannya; verifikasi manual foto; serta keputusan analitis.</li>
+<li><b>Catatan:</b> penilaian visual awal terhadap 30 foto (proporsi trotoar nyata) dibantu AI dan bukan data lapangan. Seluruh angka pada halaman ini bersumber dari berkas di <code>01_Data</code>.</li>
+</ul>
+</div></section>
+
+<section id="tim"><div class="wrap">
+<h2>Tim</h2>
+<table>
+<tr><th>Nama</th><th>NIM</th></tr>
+<tr><td>Faris Jundi Rabbani</td><td>15423093</td></tr>
+<tr><td>Khaira Safina</td><td>15423102</td></tr>
+<tr><td>Khansa Erlinda Yahya</td><td>15423103</td></tr>
+<tr><td>Faqih Ahmad Zulfikar</td><td>15423105</td></tr>
+<tr><td>Alissa Zikria</td><td>15423108</td></tr>
+</table>
+<p style="color:var(--mute);font-size:14px">Sumber data: OpenStreetMap contributors (ODbL), Mapillary (CC-BY-SA), batas administrasi BIG/TASWIL SRGI 2013. Peta dasar © OpenStreetMap.</p>
+</div></section>
+
+<footer><div class="wrap">PL4016 Analitika dan Informatika Perkotaan, Program Studi Perencanaan Wilayah dan Kota, SAPPK ITB. Hasil sementara, dapat berubah.</div></footer>
+
+<script src="assets/leaflet/leaflet.js"></script>
+<script>
+function bars(id,rows,max,fmt){
+  const el=document.getElementById(id);
+  el.innerHTML=rows.map(r=>`<div class="bar"><div>${r[0]}</div><div class="t"><i style="width:${Math.max(1,r[1]/max*100)}%"></i></div><div class="v">${fmt(r)}</div></div>`).join('');
+}
+bars('bTahun',[['2016',260],['2018',1621],['2020',681],['2022',55237],['2023',14106],['2024',16213],['2025',2809],['2026',6020]],55237,r=>r[1].toLocaleString('id-ID'));
+bars('bCov',[['trunk',91.9,'30 km'],['secondary',84.1,'10 km'],['tertiary',51.5,'32 km'],['footway',44.2,'31 km'],['residential',18.5,'602 km'],['living_street',17.3,'135 km'],['service',10.3,'173 km'],['path',8.2,'22 km'],['unclassified',6.8,'79 km']],100,r=>r[1].toFixed(1).replace('.',',')+'% · '+r[2]);
+bars('bGvi',[['secondary',0.407,'n=44'],['residential',0.334,'n=77'],['tertiary',0.286,'n=15'],['primary',0.261,'n=42'],['footway',0.250,'n=45'],['living_street',0.216,'n=22'],['trunk',0.150,'n=262'],['service',0.131,'n=25']],0.45,r=>r[1].toFixed(3).replace('.',',')+' · '+r[2]);
+
+// ---- peta ----
+const map=L.map('map',{scrollWheelZoom:false}).setView([-6.86,107.49],12);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}).addTo(map);
+const PAL=['#e6f2ec','#b9dccb','#7fc0a1','#3f9d78','#0f5c4a'];
+const SPEC={
+ iso_datar_mnt:{cuts:[[5,'≤5 menit'],[10,'5 sampai 10'],[15,'10 sampai 15']],pal:['#0f5c4a','#5fb08f','#c3e3d3'],cat:true},
+ iso_lereng_mnt:{cuts:[[5,'≤5 menit'],[10,'5 sampai 10'],[15,'10 sampai 15']],pal:['#0f5c4a','#5fb08f','#c3e3d3'],cat:true},
+ cakupan_mapillary_persen:{cuts:[[10,'0 sampai 10%'],[25,'10 sampai 25%'],[50,'25 sampai 50%'],[80,'50 sampai 80%'],[101,'80 sampai 100%']],pal:PAL},
+ persen_jalur_pejalan_eksplisit:{cuts:[[0.01,'0%'],[5,'0 sampai 5%'],[15,'5 sampai 15%'],[40,'15 sampai 40%'],[101,'>40%']],pal:PAL},
+ kerapatan_jalan_km_km2:{cuts:[[5,'<5'],[10,'5 sampai 10'],[15,'10 sampai 15'],[25,'15 sampai 25'],[1e9,'≥25']],pal:PAL},
+ n_kandidat_missing_link:{cuts:[[0.5,'0'],[1.5,'1'],[3.5,'2 sampai 3'],[1e9,'≥4']],pal:['#eef2f0','#f3c98b','#e08a3c','#b4432f']},
+ gvi_rata:{cuts:[[0.1,'<0,1'],[0.2,'0,1 sampai 0,2'],[0.3,'0,2 sampai 0,3'],[0.4,'0,3 sampai 0,4'],[1.1,'≥0,4']],pal:PAL}
+};
+let grid,ml,kt,gv,bound,legend;
+function colorFor(v,k){
+  const s=SPEC[k]; if(v===null||v===undefined||Number.isNaN(v)) return null;
+  if(k==='n_kandidat_missing_link'||k==='gvi_rata'||k==='cakupan_mapillary_persen'||k==='persen_jalur_pejalan_eksplisit'||k==='kerapatan_jalan_km_km2'||s.cat){
+    for(let i=0;i<s.cuts.length;i++){ if(v<=s.cuts[i][0]) return s.pal[i]; }
+    return s.pal[s.pal.length-1];
+  }
+}
+function restyle(){
+  const k=document.getElementById('sel').value;
+  grid.setStyle(f=>{
+    let v=f.properties[k]; if(k==='gvi_rata'&&!(f.properties.n_foto_gvi>0)) v=null;
+    const c=colorFor(v,k);
+    return {stroke:true,color:'#ffffff',weight:.4,fillColor:c||'#cfd6d3',fillOpacity:c?.82:.35};
+  });
+  if(legend) map.removeControl(legend);
+  legend=L.control({position:'bottomright'});
+  legend.onAdd=()=>{const d=L.DomUtil.create('div','legend');const s=SPEC[k];
+    d.innerHTML=s.cuts.map((c,i)=>`<div><i style="background:${s.pal[i]}"></i>${c[1]}</div>`).join('')+'<div><i style="background:#cfd6d3"></i>tidak ada nilai</div>';return d;};
+  legend.addTo(map);
+}
+const FIELDS=[['GRID_ID','ID sel'],['iso_datar_mnt','Isochrone datar (mnt)'],['iso_lereng_mnt','Isochrone lereng (mnt)'],['km_jaringan_nontol','Jaringan non-tol (km)'],['km_pejalan_eksplisit','Jalur pejalan eksplisit (km)'],['persen_jalur_pejalan_eksplisit','% jalur pejalan'],['kerapatan_jalan_km_km2','Kerapatan jalan (km/km²)'],['n_titik_transportasi','Titik transportasi'],['n_kandidat_missing_link','Kandidat missing link'],['km_komponen_terputus','Komponen terputus (km)'],['cakupan_mapillary_persen','Cakupan Mapillary (%)'],['n_foto_gvi','Foto GVI (n)'],['gvi_rata','GVI rata-rata']];
+const J=u=>fetch(u).then(r=>r.json());
+Promise.all([J('01_Data/grid_gabungan.geojson'),J('01_Data/kandidat_missing_links_osm.geojson'),J('01_Data/komponen_terputus_osm.geojson'),J('01_Data/gvi_gabungan.geojson'),J('01_Data/deliniasi_wilayah_studi.geojson')]).then(([g,m,k,v,b])=>{
+  grid=L.geoJSON(g,{onEachFeature:(f,l)=>{l.bindPopup('<table style="font-size:13px;border-collapse:collapse">'+FIELDS.map(x=>{let val=f.properties[x[0]];if(val===null||val===undefined||Number.isNaN(val))val='-';return `<tr><td style="padding:2px 8px 2px 0;color:#5c6b66">${x[1]}</td><td><b>${val}</b></td></tr>`}).join('')+'</table>')}}).addTo(map);
+  bound=L.geoJSON(b,{style:{color:'#16221f',weight:2,fill:false,dashArray:'6 4'},interactive:false}).addTo(map);
+  kt=L.geoJSON(k,{style:{color:'#7a3fb0',weight:2},interactive:false});
+  ml=L.geoJSON(m,{style:{color:'#d62f1f',weight:3}}).addTo(map);
+  gv=L.geoJSON(v,{pointToLayer:(f,ll)=>L.circleMarker(ll,{radius:3.5,color:'#fff',weight:.6,fillColor:f.properties.kelompok==='arteri'?'#e08a3c':'#1b6fb0',fillOpacity:.9}),onEachFeature:(f,l)=>l.bindPopup(`GVI ${f.properties.gvi.toFixed(3)}<br>${f.properties.hw} · ${f.properties.year}<br><a target="_blank" rel="noopener" href="https://www.mapillary.com/app/?pKey=${f.properties.id}">buka foto di Mapillary</a>`)});
+  map.fitBounds(bound.getBounds());
+  restyle(); ml.bringToFront();
+});
+document.getElementById('sel').onchange=restyle;
+const tg=(id,get)=>document.getElementById(id).onchange=e=>{const L_=get();e.target.checked?L_.addTo(map):map.removeLayer(L_)};
+tg('cML',()=>ml);tg('cKT',()=>kt);tg('cGV',()=>gv);
+</script>
+</body>
+</html>

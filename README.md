@@ -34,3 +34,9 @@ Faris Jundi Rabbani (15423093), Khaira Safina (15423102), Khansa Erlinda Yahya (
 
 ## Atribusi dan lisensi data
 OpenStreetMap contributors (ODbL), Mapillary (CC-BY-SA; foto tidak disertakan), batas administrasi BIG/TASWIL SRGI 2013.
+
+## Catatan koreksi (18 Des 2026)
+Data jalan OSM dipotong pada batas wilayah studi. Karena itu 74 dari 107 kandidat missing link dan 69 dari 86 komponen terputus (19,6 dari 20,5 km) menempel di batas dan belum pasti nyata. Klaim keterputusan hanya memakai bagian interior: 33 kandidat missing link dan 17 komponen (±0,9 km). Kolom grid: n_missing_link_interior, km_komponen_interior.
+
+## Situs perjalanan
+index.html = situs bernarasi (14 langkah, ada tebak-tebakan). laporan.html = lampiran data gaya laporan. Slot "Penjelasan SPI" dan tabel MCDA sengaja kosong untuk diisi anggota tim yang menjelaskan.

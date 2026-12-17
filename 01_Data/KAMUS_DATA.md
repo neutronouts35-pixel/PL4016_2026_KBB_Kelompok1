@@ -18,8 +18,10 @@ Satu baris per sel heksagon (2.031 sel, GRID_ID sama dengan layer grid di Walkab
 | persen_jalur_pejalan_eksplisit | km_pejalan_eksplisit / km_jaringan_nontol (%) | dihitung |
 | kerapatan_jalan_km_km2 | km_jaringan_nontol per km2 | dihitung |
 | n_titik_transportasi | jumlah titik transportasi OSM di dalam sel | OSM transport |
-| n_kandidat_missing_link | jumlah kandidat missing link (celah 1 sampai 40 m antar komponen jaringan) | dihitung, lihat bawah |
-| km_komponen_terputus | panjang komponen jaringan yang terpisah dari jaringan utama (km) | dihitung, lihat bawah |
+| n_kandidat_missing_link | jumlah kandidat missing link (celah 1 sampai 40 m), TERMASUK yang menempel di batas wilayah (kemungkinan artefak pemotongan) | dihitung, lihat bawah |
+| n_missing_link_interior | sama, tetapi hanya yang berjarak ≥50 m dari batas wilayah (lebih dapat dipercaya) | dihitung |
+| km_komponen_terputus | panjang komponen terpisah dari jaringan utama (km), TERMASUK yang menyentuh batas wilayah | dihitung, lihat bawah |
+| km_komponen_interior | sama, hanya komponen yang tidak menyentuh batas wilayah (<30 m) | dihitung |
 | cakupan_mapillary_persen | persen panjang jalan non-tol yang tertutup foto Mapillary (ruas dibobot panjang). Kosong = sel tanpa jalan | Mapillary API v4 |
 | jalan_tercakup_80_persen | persen panjang jalan yang cakupannya >= 80% | Mapillary API v4 |
 | n_foto_gvi | jumlah foto Mapillary yang dianalisis GVI dan jatuh di sel ini (non-tol) | gvi_gabungan.csv |
@@ -29,8 +31,8 @@ Satu baris per sel heksagon (2.031 sel, GRID_ID sama dengan layer grid di Walkab
 
 ## File pendukung
 - deliniasi_wilayah_studi.geojson: batas Ngamprah, Padalarang, Batujajar (sumber BIG/TASWIL SRGI 2013, dari deliniasi.lpkx), luas sekitar 116,6 km2.
-- kandidat_missing_links_osm.geojson: 107 garis penghubung kandidat. Metode: jalan tol dikeluarkan, semua titik vertex dibulatkan 1 m sebagai simpul, komponen graf dihitung dengan networkx, ujung buntu dicocokkan ke simpul komponen lain dalam radius sekitar 30 m. INI KANDIDAT dari data OSM, belum diverifikasi lapangan.
-- komponen_terputus_osm.geojson: 86 komponen jaringan yang tidak tersambung ke jaringan utama (sekitar 20 km).
+- kandidat_missing_links_osm.geojson: 107 garis penghubung kandidat, 74 di antaranya berjarak <50 m dari batas wilayah (kolom dekat_batas = true) dan kemungkinan artefak pemotongan data OSM pada batas; 33 berada di dalam wilayah. Metode: jalan tol dikeluarkan, semua titik vertex dibulatkan 1 m sebagai simpul, komponen graf dihitung dengan networkx, ujung buntu dicocokkan ke simpul komponen lain dalam radius sekitar 30 m. INI KANDIDAT dari data OSM, belum diverifikasi lapangan.
+- komponen_terputus_osm.geojson: 86 komponen jaringan yang tidak tersambung ke jaringan utama (sekitar 20,5 km). 69 komponen (19,6 km) menyentuh batas wilayah (komp_dekat_batas = true), jadi belum pasti benar-benar terputus karena sambungannya mungkin ada di luar wilayah yang dipotong. Hanya 17 komponen (0,9 km) berada di dalam wilayah.
 - mapillary_cakupan_jalan.geojson: cakupan foto per ruas jalan (hw = kelas jalan OSM, len_m, cov_share 0 sampai 1). Hitungan awal dari osmnx berarah, jadi jalan dua arah muncul dua kali, persentase tidak terpengaruh.
 - mapillary_cakupan_grid.geojson: cakupan foto pada grid persegi 250 m (n_all, n_recent sejak 2020).
 - fig_*.png: grafik dari cek cakupan Mapillary.
@@ -45,6 +47,7 @@ Satu baris per sel heksagon (2.031 sel, GRID_ID sama dengan layer grid di Walkab
 - Foto tidak disertakan (lisensi CC-BY-SA dan ukuran). Gunakan kolom id: https://www.mapillary.com/app/?pKey=ID
 
 ## Catatan kehati-hatian
+0. Data jalan OSM yang dipakai sudah dipotong (clip) pada batas wilayah studi. Ruas yang terpotong terlihat seperti komponen terpisah atau celah di batas. Karena itu gunakan kolom *_interior untuk klaim tentang keterputusan, dan anggap yang menempel batas sebagai belum pasti. Penyelesaian penuh membutuhkan data OSM dengan penyangga (buffer) di luar batas.
 1. Jalur pejalan eksplisit OSM hanya sekitar 4,6% jaringan. Itu mencerminkan pemetaan OSM yang tipis, bukan bukti tidak ada trotoar.
 2. Cakupan Mapillary rendah (sekitar 21% jalan, 2022 mendominasi) dan condong ke jalan arteri. Jangan dipakai sebagai ukuran kualitas jalan tanpa penyesuaian.
 3. Konektivitas di sini murni topologi jaringan. Itu tidak membuktikan trotoar ada.
