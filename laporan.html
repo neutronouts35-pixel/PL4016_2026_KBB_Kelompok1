@@ -111,12 +111,34 @@ footer{padding:36px 24px;color:var(--mute);font-size:14px}
 <option value="kerapatan_jalan_km_km2">Kerapatan jalan (km/km²)</option>
 <option value="n_kandidat_missing_link">Kandidat missing link (jumlah)</option>
 <option value="gvi_rata">GVI rata-rata sel</option>
+<optgroup label="Prioritas (grid kepadatan, 1.285 sel)">
+<option value="skor">Skor prioritas (4 sampai 9)</option>
+<option value="penduduk">Penduduk per sel</option>
+<option value="jangkau_lereng">Wilayah sel terjangkau 15 menit (%)</option>
+<option value="lst">Suhu permukaan, LST (°C)</option>
+<option value="poi_n">Jumlah fasilitas (POI) per sel</option>
+</optgroup>
 </select></label>
 <label><input type="checkbox" id="cML" checked> Missing link</label>
 <label><input type="checkbox" id="cKT"> Komponen terputus</label>
 <label><input type="checkbox" id="cGV"> Titik foto GVI</label>
+<label><input type="checkbox" id="cPOI"> Fasilitas (POI)</label>
+<label><input type="checkbox" id="cTI"> Zona intervensi (buffer 400 m)</label>
+<label><input type="checkbox" id="cR10"> 10 ruas prioritas</label>
 </div>
 <div id="mapwrap"><div id="map"></div></div>
+<p class="note" style="font-size:14.5px"><b>Cara membaca keterhubungan.</b> Pilih "Skor prioritas", lalu nyalakan lapisan lain di atasnya (missing link, titik GVI, POI, ruas). Klik sel prioritas untuk melihat komponennya: kerapatan jalan, jalur pejalan, cakupan Mapillary, GVI, dan jangkauan 15 menit diambil dari sel grid walkability yang memuat titik pusat sel prioritas. Kedua grid berbeda ukuran, jadi hubungannya pendekatan.</p>
+<h3>Skor prioritas dan komponennya</h3>
+<div style="overflow-x:auto"><table>
+<tr><th>Skor</th><th>Sel</th><th>Penduduk</th><th>LST rata-rata (°C)</th><th>Terjangkau 15 menit (rata-rata)</th><th>Kerapatan jalan (km/km²)</th><th>Jalur pejalan eksplisit</th><th>GVI rata-rata</th><th>Missing link interior</th><th>POI</th></tr>
+<tr><td>4</td><td>1</td><td>237</td><td>34,6</td><td>0%</td><td>8,2</td><td>0,0%</td><td>- (0 sel)</td><td>0</td><td>2</td></tr><tr><td>5</td><td>192</td><td>20.541</td><td>30,4</td><td>1%</td><td>4,6</td><td>1,3%</td><td>0,25 (3 sel)</td><td>0</td><td>72</td></tr><tr><td>6</td><td>354</td><td>50.383</td><td>31,8</td><td>5%</td><td>5,4</td><td>3,3%</td><td>0,31 (13 sel)</td><td>0</td><td>71</td></tr><tr><td>7</td><td>383</td><td>82.695</td><td>34,1</td><td>14%</td><td>8,7</td><td>5,7%</td><td>0,20 (26 sel)</td><td>2</td><td>109</td></tr><tr><td>8 sampai 9</td><td>355</td><td>194.855</td><td>36,8</td><td>38%</td><td>17,2</td><td>4,0%</td><td>0,22 (58 sel)</td><td>6</td><td>21</td></tr>
+</table></div>
+<ul>
+<li><b>Skor tinggi mengikuti kepadatan dan panas.</b> Sel berskor 8 sampai 9 memuat 195 ribu jiwa, rata-rata 36,8 °C, dan kerapatan jalannya 17,2 km/km² (sel berskor 5: 4,6). Korelasi Spearman skor dengan penduduk 0,74 dan dengan LST 0,71 [Certain, dihitung dari berkas data].</li>
+<li><b>Jangkauan 15 menit ikut naik, bukan turun.</b> Sel berskor tinggi rata-rata 38% wilayahnya terjangkau, karena inti padat memang dekat stasiun. Celahnya ada pada separuh sel yang terjangkau kurang dari 25% (lihat variabel "Wilayah sel terjangkau 15 menit").</li>
+<li><b>Kualitas jalur nyaris sama di semua kelas.</b> Jalur pejalan eksplisit hanya 1 sampai 6% panjang jaringan di semua kelas, jadi variabel ini tidak membedakan prioritas. Foto GVI baru ada di 58 dari 355 sel berskor tinggi (16%), sehingga kualitas jalur di sel prioritas sebagian besar belum teraudit.</li>
+<li><b>POI tidak sejalan dengan skor.</b> Hanya 21 dari 275 POI berada di sel berskor 8 sampai 9 (korelasi skor dan jumlah POI 0,03). Fasilitas menumpuk di tiga sel Padalarang, sehingga POI dipakai sebagai pemberat ruas, bukan penentu zona.</li>
+</ul>
 <p style="font-size:14px;color:var(--mute)">Peta dasar © kontributor OpenStreetMap. Sel abu-abu = tidak ada nilai (di luar jangkauan 15 menit, tanpa jalan, atau tanpa foto GVI).</p>
 </div></section>
 
@@ -294,23 +316,30 @@ const SPEC={
  persen_jalur_pejalan_eksplisit:{cuts:[[0.01,'0%'],[5,'0 sampai 5%'],[15,'5 sampai 15%'],[40,'15 sampai 40%'],[101,'>40%']],pal:PAL},
  kerapatan_jalan_km_km2:{cuts:[[5,'<5'],[10,'5 sampai 10'],[15,'10 sampai 15'],[25,'15 sampai 25'],[1e9,'≥25']],pal:PAL},
  n_kandidat_missing_link:{cuts:[[0.5,'0'],[1.5,'1'],[3.5,'2 sampai 3'],[1e9,'≥4']],pal:['#eef2f0','#f3c98b','#e08a3c','#b4432f']},
- gvi_rata:{cuts:[[0.1,'<0,1'],[0.2,'0,1 sampai 0,2'],[0.3,'0,2 sampai 0,3'],[0.4,'0,3 sampai 0,4'],[1.1,'≥0,4']],pal:PAL}
+ gvi_rata:{cuts:[[0.1,'<0,1'],[0.2,'0,1 sampai 0,2'],[0.3,'0,2 sampai 0,3'],[0.4,'0,3 sampai 0,4'],[1.1,'≥0,4']],pal:PAL},
+ skor:{cuts:[[4,'skor 4'],[5,'skor 5'],[6,'skor 6'],[7,'skor 7'],[9,'skor 8 sampai 9']],pal:['#ffffcc','#fed976','#fd8d3c','#e31a1c','#800026'],hx:1},
+ penduduk:{cuts:[[156.28,'sampai 156'],[316.39,'156 sampai 316'],[513.59,'316 sampai 514'],[765.36,'514 sampai 765'],[1e9,'di atas 765']],pal:['#e6eecf','#9bc4c1','#69a8b7','#4b7e98','#2e557a'],hx:1},
+ jangkau_lereng:{cuts:[[.05,'<5%'],[.25,'5 sampai 25%'],[.5,'25 sampai 50%'],[.75,'50 sampai 75%'],[2,'>75%']],pal:['#d63a24','#ff9f5a','#ffe08a','#9fd8c5','#2ec4b6'],hx:1},
+ lst:{cuts:[[30,'<30 °C'],[33,'30 sampai 33'],[36,'33 sampai 36'],[39,'36 sampai 39'],[99,'≥39 °C']],pal:['#fff1d6','#fdc47b','#f08a3c','#d1432b','#7a1022'],hx:1},
+ poi_n:{cuts:[[0.5,'0'],[2.5,'1 sampai 2'],[9.5,'3 sampai 9'],[1e9,'10 atau lebih']],pal:['#eef2f0','#cbbdf0','#8f73e0','#4a2bb0'],hx:1}
 };
-let grid,ml,kt,gv,bound,legend;
+let grid,hx,ml,kt,gv,poi,ti,r10,bound,legend;
 function colorFor(v,k){
   const s=SPEC[k]; if(v===null||v===undefined||Number.isNaN(v)) return null;
-  if(k==='n_kandidat_missing_link'||k==='gvi_rata'||k==='cakupan_mapillary_persen'||k==='persen_jalur_pejalan_eksplisit'||k==='kerapatan_jalan_km_km2'||s.cat){
-    for(let i=0;i<s.cuts.length;i++){ if(v<=s.cuts[i][0]) return s.pal[i]; }
-    return s.pal[s.pal.length-1];
-  }
+  for(let i=0;i<s.cuts.length;i++){ if(v<=s.cuts[i][0]) return s.pal[i]; }
+  return s.pal[s.pal.length-1];
 }
 function restyle(){
   const k=document.getElementById('sel').value;
-  grid.setStyle(f=>{
+  const useHx=!!SPEC[k].hx, act=useHx?hx:grid, oth=useHx?grid:hx;
+  if(map.hasLayer(oth)) map.removeLayer(oth);
+  if(!map.hasLayer(act)) act.addTo(map);
+  act.setStyle(f=>{
     let v=f.properties[k]; if(k==='gvi_rata'&&!(f.properties.n_foto_gvi>0)) v=null;
     const c=colorFor(v,k);
-    return {stroke:true,color:'#ffffff',weight:.4,fillColor:c||'#cfd6d3',fillOpacity:c?.82:.35};
+    return {stroke:true,color:'#ffffff',weight:.4,fillColor:c||'#cfd6d3',fillOpacity:c?.85:.35};
   });
+  act.bringToBack();
   if(legend) map.removeControl(legend);
   legend=L.control({position:'bottomright'});
   legend.onAdd=()=>{const d=L.DomUtil.create('div','legend');const s=SPEC[k];
@@ -319,18 +348,24 @@ function restyle(){
 }
 const FIELDS=[['GRID_ID','ID sel'],['iso_datar_mnt','Isochrone datar (mnt)'],['iso_lereng_mnt','Isochrone lereng (mnt)'],['km_jaringan_nontol','Jaringan non-tol (km)'],['km_pejalan_eksplisit','Jalur pejalan eksplisit (km)'],['persen_jalur_pejalan_eksplisit','% jalur pejalan'],['kerapatan_jalan_km_km2','Kerapatan jalan (km/km²)'],['n_titik_transportasi','Titik transportasi'],['n_kandidat_missing_link','Kandidat missing link'],['km_komponen_terputus','Komponen terputus (km)'],['cakupan_mapillary_persen','Cakupan Mapillary (%)'],['n_foto_gvi','Foto GVI (n)'],['gvi_rata','GVI rata-rata']];
 const J=u=>fetch(u).then(r=>r.json());
-Promise.all([J('01_Data/grid_gabungan.geojson'),J('01_Data/kandidat_missing_links_osm.geojson'),J('01_Data/komponen_terputus_osm.geojson'),J('01_Data/gvi_gabungan.geojson'),J('01_Data/deliniasi_wilayah_studi.geojson')]).then(([g,m,k,v,b])=>{
+const HF=[['GRID_ID','ID sel'],['kecamatan','Kecamatan'],['skor','Skor prioritas'],['kelas','Kelas'],['penduduk','Penduduk'],['lst','LST (°C)'],['poi_n','Fasilitas (POI)'],['jangkau_lereng','Terjangkau 15 menit (0 sampai 1)'],['kerapatan_jalan_km_km2','Kerapatan jalan (km/km²)'],['persen_jalur_pejalan_eksplisit','% jalur pejalan eksplisit'],['cakupan_mapillary_persen','Cakupan Mapillary (%)'],['gvi_rata','GVI rata-rata'],['n_missing_link_interior','Missing link interior']];
+const rd=v=>(v===null||v===undefined||Number.isNaN(v))?'-':(typeof v==='number'?(Math.abs(v)<10&&v%1?v.toFixed(2):Math.round(v*10)/10):v);
+Promise.all([J('01_Data/grid_gabungan.geojson'),J('01_Data/kandidat_missing_links_osm.geojson'),J('01_Data/komponen_terputus_osm.geojson'),J('01_Data/gvi_gabungan.geojson'),J('01_Data/deliniasi_wilayah_studi.geojson'),J('01_Data/hex_prioritas.geojson'),J('01_Data/poi_fasilitas.geojson'),J('01_Data/titik_intervensi.geojson'),J('01_Data/ruas_prioritas_top10.geojson')]).then(([g,m,k,v,b,hxd,pd_,td,rd_])=>{
   grid=L.geoJSON(g,{onEachFeature:(f,l)=>{l.bindPopup('<table style="font-size:13px;border-collapse:collapse">'+FIELDS.map(x=>{let val=f.properties[x[0]];if(val===null||val===undefined||Number.isNaN(val))val='-';return `<tr><td style="padding:2px 8px 2px 0;color:#5c6b66">${x[1]}</td><td><b>${val}</b></td></tr>`}).join('')+'</table>')}}).addTo(map);
+  hx=L.geoJSON(hxd,{onEachFeature:(f,l)=>l.bindPopup('<table style="font-size:13px;border-collapse:collapse">'+HF.map(x=>`<tr><td style="padding:2px 8px 2px 0;color:#5c6b66">${x[1]}</td><td><b>${rd(f.properties[x[0]])}</b></td></tr>`).join('')+'</table><div style="font-size:11.5px;color:#5c6b66;max-width:220px;margin-top:4px">Komponen jalan, Mapillary, dan GVI diambil dari sel grid walkability di titik pusat sel.</div>')});
+  poi=L.geoJSON(pd_,{pointToLayer:(f,ll)=>L.circleMarker(ll,{radius:4.5,color:'#fff',weight:1,fillColor:'#5b3fd0',fillOpacity:.95}),onEachFeature:(f,l)=>l.bindPopup(`<b>${f.properties.nama||f.properties.kategori}</b><br>${f.properties.kategori}`)});
+  ti=L.layerGroup(td.features.map(f=>{const ll=[f.geometry.coordinates[1],f.geometry.coordinates[0]],p=f.properties;return L.circle(ll,{radius:p.radius_m,color:'#1d1b4b',weight:2.5,fillColor:'#ffb703',fillOpacity:.3,dashArray:'6 4'}).bindPopup(`<b>${p.id} · ${p.kecamatan||''}</b><br>${p.n_hex} sel skor 9, ±${Math.round(p.penduduk).toLocaleString('id-ID')} orang`);}));
+  r10=L.layerGroup(rd_.features.map(f=>{const p=f.properties,ll=f.geometry.coordinates.map(c=>[c[1],c[0]]);return L.layerGroup([L.polyline(ll,{color:'#1d1b4b',weight:11}),L.polyline(ll,{color:'#ffb703',weight:6}).bindPopup(`<b>Ruas #${p.rank}</b> · ${p.hw}<br>Skor ruas ${p.skor_ruas}<br>Dekat: ${p.poi_terdekat} (${p.jarak_poi_m} m)`)]);}));
   bound=L.geoJSON(b,{style:{color:'#16221f',weight:2,fill:false,dashArray:'6 4'},interactive:false}).addTo(map);
   kt=L.geoJSON(k,{style:{color:'#7a3fb0',weight:2},interactive:false});
   ml=L.geoJSON(m,{style:{color:'#d62f1f',weight:3}}).addTo(map);
   gv=L.geoJSON(v,{pointToLayer:(f,ll)=>L.circleMarker(ll,{radius:3.5,color:'#fff',weight:.6,fillColor:f.properties.kelompok==='arteri'?'#e08a3c':'#1b6fb0',fillOpacity:.9}),onEachFeature:(f,l)=>l.bindPopup(`GVI ${f.properties.gvi.toFixed(3)}<br>${f.properties.hw} · ${f.properties.year}<br><a target="_blank" rel="noopener" href="https://www.mapillary.com/app/?pKey=${f.properties.id}">buka foto di Mapillary</a>`)});
   map.fitBounds(bound.getBounds());
-  restyle(); ml.bringToFront();
+  restyle(); ml.bringToFront(); bound.bringToFront();
 });
 document.getElementById('sel').onchange=restyle;
 const tg=(id,get)=>document.getElementById(id).onchange=e=>{const L_=get();e.target.checked?L_.addTo(map):map.removeLayer(L_)};
-tg('cML',()=>ml);tg('cKT',()=>kt);tg('cGV',()=>gv);
+tg('cML',()=>ml);tg('cKT',()=>kt);tg('cGV',()=>gv);tg('cPOI',()=>poi);tg('cTI',()=>ti);tg('cR10',()=>r10);
 </script>
 </body>
 </html>
