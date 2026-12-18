@@ -166,6 +166,7 @@ table.t td{border-top:2px solid #e4def7;padding:10px;height:44px}
  #top .brand span{display:none}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.leaflet-tile-pane{filter:grayscale(.75) contrast(.92) brightness(1.06)}
 </style>
 </head>
 <body>
@@ -453,7 +454,7 @@ const M={map:null,ready:false,grid:null,ml:null,kt:null,gv:null,lst:null,bound:n
  init(){
   this.map=L.map('map',{scrollWheelZoom:true,zoomControl:false}).setView([-6.86,107.49],12);
   L.control.zoom({position:'topright'}).addTo(this.map);
-  this.tiles=L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{maxZoom:19,subdomains:'abcd',attribution:'© OpenStreetMap contributors © CARTO'}).addTo(this.map);
+  this.tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}).addTo(this.map);
   const J=u=>fetch(u).then(r=>r.json());
   return Promise.all([J('01_Data/grid_gabungan.geojson'),J('01_Data/kandidat_missing_links_osm.geojson'),J('01_Data/komponen_terputus_osm.geojson'),J('01_Data/gvi_gabungan.geojson'),J('01_Data/deliniasi_wilayah_studi.geojson'),J('01_Data/hex_prioritas.geojson'),J('01_Data/poi_fasilitas.geojson'),J('01_Data/titik_intervensi.geojson'),J('01_Data/zona_intervensi.geojson'),J('01_Data/ruas_prioritas_top10.geojson')]).then(([g,m,k,v,b,hx,po,ti,zo,r10])=>{
    this.grid=L.geoJSON(g,{style:{weight:.4,color:'#fff',fillColor:'#ffd08a',fillOpacity:.4},onEachFeature:(f,l)=>l.bindPopup(this.pop(f.properties))}).addTo(this.map);
